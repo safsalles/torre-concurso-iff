@@ -437,6 +437,8 @@
   }
 
   async function ligar() {
+    // Página antiga em cache pode não carregar a torre: busca o arquivo antes de desenhar.
+    if (!window.Torre) await new Promise((ok) => document.head.append(el('script', { src: 'js/torre.js?v=' + Date.now(), onload: ok, onerror: ok })));
     if (!window.claude?.use) return inicio();
     mostrar(el('p', { textContent: 'Carregando seu progresso…' }));
     nuvem = await Nuvem.abrir(window.claude);
