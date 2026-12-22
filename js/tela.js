@@ -416,6 +416,7 @@
         el('span', { textContent: `${nomePartida()} · questão ${partida.pos + 1} de ${partida.questoes.length}` }),
         el('span', { textContent: `erros que ainda cabem: ${vidas} · ${partida.pontos || 0} pontos` }), tempo),
       barra(partida.pos / partida.questoes.length),
+      v.origem && el('p', { className: 'fraco', textContent: `Questão real · ${v.origem}` }),
       el('p', { className: 'enunciado', textContent: v.enunciado }),
       ...alternativas,
       u && correcao(q, v),

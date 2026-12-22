@@ -1,0 +1,108 @@
+// Questões reais: Instituto AOCP 2019, UFFS, Assistente em Administração (gabarito definitivo).
+// Ficaram só as que seguem válidas: nada da Lei 8.666 nem dos manuais internos da UFFS.
+(function (raiz) {
+  const O = (n, extra = '') => `AOCP 2019 · UFFS · Assistente em Administração · questão ${n}${extra}`;
+  const REAIS = [
+    { ficha: 'adm-principios', origem: O(21), tipo: 'direta',
+      enunciado: 'O dever de publicidade dos atos dos órgãos públicos deve ser dissociado da pessoa dos administradores, impedindo que constem nomes, símbolos ou imagens que caracterizem promoção pessoal de qualquer autoridade. Essa regra decorre de qual princípio?',
+      alts: [
+        ['Impessoalidade.', 'A propaganda é do órgão, não da pessoa: art. 37, § 1º, ligado à impessoalidade.'],
+        ['Publicidade.', 'A publicidade manda divulgar os atos; a proibição de promoção pessoal vem da impessoalidade.'],
+        ['Legalidade.', 'Legalidade é agir conforme a lei; não é o foco dessa regra.'],
+        ['Razoabilidade.', 'Razoabilidade trata de medida sensata e adequada.'],
+        ['Proporcionalidade.', 'Proporcionalidade trata de equilíbrio entre meio e fim.'],
+      ], trecho: 'A publicidade dos atos, programas, obras, serviços e campanhas dos órgãos públicos deverá ter caráter educativo, informativo ou de orientação social, dela não podendo constar nomes, símbolos ou imagens que caracterizem promoção pessoal de autoridades ou servidores públicos.', fonte: 'CF/88, art. 37, § 1º' },
+    { ficha: 'ges-direito', origem: O(24), tipo: 'direta',
+      enunciado: 'Os serviços públicos podem ser prestados pela própria Administração ou por particulares. Uma das principais características dos serviços públicos é',
+      alts: [
+        ['o dever inescusável do Estado de promover a prestação dos serviços, embora possa fazê-lo por terceiros, usando institutos de descentralização administrativa.', 'O Estado não pode deixar de garantir o serviço, mas pode delegá-lo (concessão, permissão).'],
+        ['a continuidade dos serviços essenciais somente quando prestados diretamente pelo Estado, sem admitir suspensão ou interrupção.', 'A continuidade vale também para serviços delegados, e a lei admite interrupção em emergência ou inadimplência com aviso.'],
+        ['a gratuidade, vedadas quaisquer cobranças.', 'Há serviços remunerados por tarifa ou taxa.'],
+        ['a possibilidade de modificar o modo de execução do contrato administrativo.', 'Isso é cláusula exorbitante do contrato, não característica do serviço público.'],
+        ['a possibilidade de não prestar o serviço por falta de servidor.', 'Falta de servidor não autoriza deixar de prestar o serviço.'],
+      ], trecho: 'Incumbe ao Poder Público, na forma da lei, diretamente ou sob regime de concessão ou permissão, sempre através de licitação, a prestação de serviços públicos.', fonte: 'CF/88, art. 175; Lei 8.987/1995, art. 6º' },
+    { ficha: 'adm-arquivo-idades', origem: O(28, ' (enunciado reconstituído: o PDF cortou parte do texto)'), tipo: 'direta',
+      enunciado: 'Os documentos de arquivo têm valores. Qual deles se refere ao uso dos documentos como fonte de pesquisa para fins diferentes daqueles da própria administração, por conterem informações sobre a organização úteis ao estudo?',
+      alts: [
+        ['Valor secundário.', 'Valor secundário (histórico, probatório, informativo) é o uso por outros, depois de cumprida a função original.'],
+        ['Valor legal.', 'Valor legal é parte do valor primário: servir de prova de direitos e deveres.'],
+        ['Valor fiscal.', 'Valor fiscal é primário: prova de operações financeiras e tributárias.'],
+        ['Valor primário.', 'Primário é o valor para a própria administração que produziu o documento.'],
+        ['Valor administrativo.', 'Administrativo é primário: serve à rotina do órgão.'],
+      ], trecho: 'Valor primário: valor atribuído ao documento em função do interesse que possa ter para a entidade produtora, levando-se em conta a sua utilidade para fins administrativos, legais e fiscais. Valor secundário: valor atribuído a um documento em função do interesse que possa ter para a entidade produtora e outros usuários, tendo em vista a sua utilidade para fins diferentes daqueles para os quais foi originalmente produzido.', fonte: 'Dicionário Brasileiro de Terminologia Arquivística (Arquivo Nacional, 2005)' },
+    { ficha: 'ges-funcoes', origem: O(34), tipo: 'direta',
+      enunciado: 'Quais são os tipos básicos de organização que coexistem nas empresas?',
+      alts: [
+        ['Formais e informais.', 'A formal está no organograma e nas normas; a informal nasce das relações espontâneas entre as pessoas.'],
+        ['Mecânicas e orgânicas.', 'São tipos de estrutura da teoria contingencial (Burns e Stalker), não a divisão básica entre organização formal e informal.'],
+        ['Individuais e combinadas.', 'Não é uma classificação usada.'],
+        ['Centralizadas e descentralizadas.', 'Descreve onde se decide, não os tipos básicos de organização.'],
+        ['Padronizadas e adaptadas.', 'Padronizar é recurso da organização formal, não um tipo de organização.'],
+      ], trecho: 'Organização formal: planejada, com estrutura, cargos e normas oficiais. Organização informal: rede espontânea de relações, grupos e lideranças entre as pessoas.', fonte: 'Teoria das relações humanas: organização formal e informal' },
+    { ficha: 'ges-pessoas', origem: O(38), tipo: 'direta',
+      enunciado: 'A Administração de Recursos Humanos (ARH) consiste no planejamento, na organização, no desenvolvimento, na coordenação e no controle de técnicas capazes de promover',
+      alts: [
+        ['o desempenho eficiente do pessoal.', 'É a definição de Chiavenato: técnicas para promover o desempenho eficiente das pessoas.'],
+        ['o crescimento eficaz da organização.', 'O crescimento da organização é consequência, não o objeto da definição.'],
+        ['a conquista de objetivos individuais.', 'A ARH concilia objetivos individuais e organizacionais, não só os individuais.'],
+        ['a promoção profissional do pessoal.', 'Promoção é uma das práticas, não o fim da ARH.'],
+        ['o equilíbrio entre máquinas e pessoas.', 'Lembra a ergonomia, não a definição de ARH.'],
+      ], trecho: 'ARH: planejamento, organização, desenvolvimento, coordenação e controle de técnicas capazes de promover o desempenho eficiente do pessoal, ao mesmo tempo em que a organização é o meio para as pessoas alcançarem seus objetivos.', fonte: 'Idalberto Chiavenato, Gestão de Pessoas' },
+    { ficha: 'ges-pessoas', origem: O(39), tipo: 'direta',
+      enunciado: 'O modelo de RH com foco estratégico e operacional delineia quatro papéis: administração de estratégias de RH, administração da infraestrutura da empresa, administração da contribuição dos funcionários e administração da transformação e da mudança. A esses papéis correspondem, respectivamente:',
+      alts: [
+        ['parceiro estratégico, especialista administrativo, defensor dos funcionários e agente de mudança.', 'São os quatro papéis de Dave Ulrich.'],
+        ['estrategista sênior, estruturador operacional, mensurador de eficiência e transformador do ambiente.', 'Nomes inventados; não são os de Ulrich.'],
+        ['implementador do futuro, protagonista estrutural, apoiador operacional e aglutinador de competências.', 'Também não são os termos do modelo.'],
+        ['visionário ilimitado, centralizador de tarefas, incentivador de competitividade e feitor do desenvolvimento.', '"Centralizador" e "feitor" vão contra a ideia de parceria do modelo.'],
+        ['ilusionista qualificado, realizador potencializado, impulsionador de tarefas e produtor de inovações.', 'Distrator sem base teórica.'],
+      ], trecho: 'Modelo de Ulrich: parceiro estratégico (estratégia de RH), especialista administrativo (infraestrutura), defensor dos funcionários (contribuição dos funcionários) e agente de mudança (transformação).', fonte: 'Dave Ulrich, Os campeões de recursos humanos' },
+    { ficha: 'ges-pessoas', origem: O(40), tipo: 'direta',
+      enunciado: 'O que deve ser alinhado no planejamento estratégico da gestão de pessoas?',
+      alts: [
+        ['Talentos e competências com as necessidades organizacionais.', 'O planejamento de pessoas liga as competências disponíveis à estratégia da organização.'],
+        ['Recrutamento e seleção com desenvolvimento de mercados.', 'Desenvolver mercados é tema de marketing.'],
+        ['Capacitação e treinamento com pesquisa e desenvolvimento.', 'P&D é área de inovação de produtos.'],
+        ['Remuneração e promoção com valor agregado dos produtos.', 'Mistura gestão de pessoas com custo de produto.'],
+        ['Incentivos organizacionais com competitividade e cooperação.', 'Genérico; não é o alinhamento central.'],
+      ], trecho: 'Planejamento estratégico de gestão de pessoas: alinhar talentos e competências às necessidades e à estratégia da organização.', fonte: 'Gestão de pessoas: planejamento estratégico' },
+    { ficha: 'ges-funcoes', origem: O(44), tipo: 'direta',
+      enunciado: 'Entre outras atividades, o que compete à função organização nas empresas?',
+      alts: [
+        ['Dividir o trabalho entre as pessoas.', 'Organizar é dividir o trabalho, agrupar atividades e definir autoridade.'],
+        ['Liderar, coordenar, comandar e dirigir pessoas.', 'Isso é a função direção.'],
+        ['Desenvolver a competência das pessoas.', 'É tarefa de gestão de pessoas.'],
+        ['Solucionar problemas e tomar decisões.', 'Decidir permeia todas as funções; não é próprio de organizar.'],
+        ['Estabelecer parâmetros na empresa.', 'Estabelecer padrões é parte do controle.'],
+      ], trecho: 'Organizar: dividir o trabalho, agrupar as atividades em órgãos, designar pessoas e definir autoridade e responsabilidade.', fonte: 'Processo administrativo: planejar, organizar, dirigir e controlar' },
+    { ficha: 'ges-funcoes', origem: O(47), tipo: 'direta',
+      enunciado: 'Como se chama a forma de organizar o trabalho que consiste em dividir a empresa em órgãos ou unidades organizacionais?',
+      alts: [
+        ['Departamentalização.', 'Agrupar atividades em departamentos (por função, produto, cliente, região, processo).'],
+        ['Funcionograma.', 'Funcionograma é um gráfico que mostra as funções de cada unidade.'],
+        ['Desestruturação.', 'Não é termo técnico de organização.'],
+        ['Desburocratização.', 'É reduzir exigências burocráticas.'],
+        ['Reengenharia.', 'É redesenho radical dos processos.'],
+      ], trecho: 'Departamentalização: agrupamento de atividades em unidades organizacionais, por função, produto, cliente, área geográfica, processo ou projeto.', fonte: 'Estrutura organizacional: departamentalização' },
+    { ficha: 'ges-racionalizacao', origem: O(49), tipo: 'direta',
+      enunciado: 'Considerando a evolução da administração, qual escola teve como base a ideia de otimizar a produção para reduzir desperdícios e a ociosidade operária?',
+      alts: [
+        ['Administração científica.', 'Taylor: tempos e movimentos, padronização e fim da "vadiagem" no trabalho.'],
+        ['Processo de administração.', 'Processo administrativo (Fayol) trata das funções do administrador.'],
+        ['Organização e burocracia.', 'Weber estuda autoridade, normas e impessoalidade.'],
+        ['Humanista e social.', 'A escola humanista reagiu ao taylorismo, com foco nas pessoas.'],
+        ['Administração sistêmica.', 'A teoria de sistemas vê a organização como sistema aberto.'],
+      ], trecho: 'Administração científica (Taylor): racionalização do trabalho, estudo de tempos e movimentos, padronização e combate ao desperdício e à ociosidade.', fonte: 'Teorias da administração: Taylor' },
+    { ficha: 'ges-cultura', origem: O(50), tipo: 'direta',
+      enunciado: 'Assinale a alternativa que apresenta o conceito de clima organizacional.',
+      alts: [
+        ['Decorre da cultura e da subcultura organizacional e reflete o grau de motivação, empenho, desempenho, relacionamento interpessoal, flexibilidade e rapidez das pessoas que trabalham na empresa.', 'Clima é a "temperatura" percebida: motivação e relações no momento.'],
+        ['Decorre da cultura e reflete o conjunto de métodos que ordenam a coleta e a assimilação de informação e conhecimento pelas pessoas.', 'Isso descreve gestão do conhecimento.'],
+        ['Decorre da cultura e é uma estratégia gerencial para promover mudanças e melhorar processos, produtos e serviços para os clientes.', 'Isso descreve programas de qualidade.'],
+        ['Decorre da cultura e é a comparação contínua com práticas das empresas líderes.', 'Isso é benchmarking.'],
+        ['Decorre da cultura e consiste em dar às pessoas poder, liberdade e informação para decidir e participar.', 'Isso é empowerment.'],
+      ], trecho: 'Clima organizacional: percepção coletiva do ambiente de trabalho, que reflete motivação, satisfação e relacionamento das pessoas; decorre da cultura organizacional.', fonte: 'Comportamento organizacional: cultura e clima' },
+  ];
+  if (typeof module !== 'undefined') module.exports = REAIS;
+  else raiz.REAIS = (raiz.REAIS || []).concat(REAIS);
+})(this);
