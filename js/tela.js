@@ -91,7 +91,8 @@
       botao('Treinar um assunto', porAssunto),
       botao('Ler na bíblia', biblia),
       vencidas > 0 && botao(`Revisar hoje (${vencidas} vencida${vencidas > 1 ? 's' : ''})`, porAssunto),
-      botao('Seu boneco e sua prova', () => personalizar(false)),
+      botao('Customizar boneco e prova', () => personalizar(false)),
+      botao('Levar meu progresso (celular ↔ PC)', levar),
     ].filter(Boolean);
     itens[0].classList.add('primeiro');
     const hud = (rotulo, valor) => el('span', {}, rotulo, el('b', { textContent: valor }));
@@ -143,7 +144,11 @@
     };
     cv.onclick = (ev) => {
       const r = cv.getBoundingClientRect();
-      const t = Torre.tocar(p, (ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * p.H);
+      const gx = (ev.clientX - r.left) / r.width * W, gy = (ev.clientY - r.top) / r.height * p.H;
+      // Tocar no próprio boneco abre o editor.
+      const f = Torre.pes(p, agora);
+      if (gx >= f.x - 1 && gx < f.x + Boneco.L + 1 && gy >= f.y - Boneco.A && gy < f.y + 1) return personalizar(false);
+      const t = Torre.tocar(p, gx, gy);
       if (!t) return;
       if (t.id) return abrirAssunto(t.id);
       escolha.modalidade = t.andar < andares.length ? andares[t.andar].tema : perfil().completa;
@@ -168,6 +173,45 @@
     } else pintar();
     if (progresso.alturaVista !== altura) { progresso = { ...progresso, alturaVista: altura }; salvar(); }
     window.onresize = () => pintar();
+  }
+
+  // ---------- Levar o progresso entre aparelhos ----------
+  function levar() {
+    const saida = el('textarea', { className: 'codigo', readOnly: true, rows: 4, hidden: true, ariaLabel: 'Código do progresso deste aparelho' });
+    const acoes = el('p', { className: 'passos' });
+    const avisoSaida = el('p', { className: 'fraco', role: 'status' });
+    const gerar = botao('Gerar o código deste aparelho', async () => {
+      saida.value = await Levar.codificar(progresso);
+      saida.hidden = false;
+      const copiar = async () => {
+        try { await navigator.clipboard.writeText(saida.value); avisoSaida.textContent = 'Copiado. Mande para você mesmo (WhatsApp, e-mail) e cole no outro aparelho.'; }
+        catch { saida.focus(); saida.select(); avisoSaida.textContent = 'Selecionei o código: copie com Ctrl+C, ou segure o dedo e escolha Copiar.'; }
+      };
+      acoes.replaceChildren(...[botao('Copiar', copiar, { className: 'principal' }),
+        navigator.share && botao('Enviar…', () => navigator.share({ text: saida.value }).catch(() => {}))].filter(Boolean));
+    }, { className: 'principal' });
+    const entrada = el('textarea', { className: 'codigo', rows: 4, placeholder: 'Cole aqui o código que começa com TORRE1:', ariaLabel: 'Código trazido do outro aparelho' });
+    const resultado = el('p', { role: 'status' });
+    const juntar = botao('Juntar com este aparelho', async () => {
+      try {
+        const trazido = await Levar.decodificar(entrada.value);
+        const antes = Object.keys(progresso.leitura || {}).length;
+        progresso = Levar.mesclar(progresso, trazido);
+        salvar();
+        entrada.value = '';
+        resultado.textContent = `Pronto, juntei os dois. Leituras feitas neste aparelho: ${antes} antes, ${Object.keys(progresso.leitura || {}).length} agora. Pontos: ${progresso.pontos || 0}.`;
+      } catch (e) { resultado.textContent = e.message; }
+    }, { className: 'principal' });
+    mostrar(
+      abas('jogar'),
+      el('h1', { textContent: 'Levar meu progresso' }),
+      el('p', { textContent: 'Cada aparelho guarda o próprio save. Para juntar: gere o código num aparelho, mande para você mesmo e cole no outro. O jogo fica com o melhor dos dois lados, sem perder nada.' }),
+      el('h2', { textContent: '1. Levar deste aparelho' }), el('p', {}, gerar), saida, acoes, avisoSaida,
+      el('h2', { textContent: '2. Trazer de outro aparelho' }), entrada, el('p', {}, juntar), resultado,
+      el('p', { className: 'fraco', textContent: 'Para os dois aparelhos ficarem iguais, faça nos dois sentidos: leve do celular para o PC e depois do PC para o celular.' }),
+      el('p', {}, botao('Voltar à torre', inicio)),
+    );
+    scrollTo(0, 0);
   }
 
   // ---------- Montar o boneco e escolher a prova ----------
@@ -219,7 +263,8 @@
           el('h1', { textContent: primeira ? 'Monte seu boneco' : 'Seu boneco e sua prova' }),
           el('p', { textContent: primeira ? 'Antes de subir a torre, monte o boneco que vai subir por você e diga qual prova vai fazer. Dá para mudar depois, no menu.' : 'Tudo combina com tudo: qualquer roupa com qualquer corpo, pele e cabelo.' }),
           grupos, falta,
-          el('p', { className: 'passos' }, pronto, !primeira && botao('Cancelar', inicio)))));
+          el('p', { className: 'passos' }, pronto, !primeira && botao('Cancelar', inicio)),
+          primeira && el('p', {}, botao('Já jogo em outro aparelho: trazer meu progresso', levar)))));
     desenhar();
     scrollTo(0, 0);
   }
@@ -528,7 +573,7 @@
 
   async function ligar() {
     // Página antiga em cache pode não carregar a torre: busca o arquivo antes de desenhar.
-    for (const [nome, arq] of [['Boneco', 'boneco'], ['Torre', 'torre']]) if (!window[nome]) await new Promise((ok) => document.head.append(el('script', { src: `js/${arq}.js?v=` + Date.now(), onload: ok, onerror: ok })));
+    for (const [nome, arq] of [['Levar', 'levar'], ['Boneco', 'boneco'], ['Torre', 'torre']]) if (!window[nome]) await new Promise((ok) => document.head.append(el('script', { src: `js/${arq}.js?v=` + Date.now(), onload: ok, onerror: ok })));
     if (!window.claude?.use) return inicio();
     mostrar(el('p', { textContent: 'Carregando seu progresso…' }));
     nuvem = await Nuvem.abrir(window.claude);

@@ -81,6 +81,8 @@ main.casa { max-width: none; padding: 0; display: grid; grid-template-columns: m
 .cor:active:enabled { transform: none; box-shadow: none; }
 @media (max-width: 620px) { .editor { grid-template-columns: 1fr; gap: 16px; } .palco { position: static; justify-self: center; } .previa { width: 120px; } }
 
+.codigo { display: block; width: 100%; font: .8rem/1.45 'Courier New', monospace; color: var(--tinta); background: #fbf6ea; border: 3px solid var(--tinta); padding: 10px; word-break: break-all; resize: vertical; }
+
 /* ---------- Partida ---------- */
 .topo { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; font-size: 1.1rem; letter-spacing: .03em; }
 .tempo { color: var(--tijolo); font-variant-numeric: tabular-nums; font-family: var(--pixel); font-weight: 400; }
