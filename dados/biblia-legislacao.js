@@ -40,7 +40,7 @@
           texto: L(
             'A autoridade que tem **ciência** (fica sabendo) da irregularidade é **obrigada** a apurá-la **imediatamente**, por sindicância ou PAD, sempre com ampla defesa (direito de responder a tudo, com todos os meios lícitos). Apurar não é favor nem escolha do chefe.',
             'A denúncia é apurada se tiver **identificação e endereço** do denunciante, for **por escrito** e tiver a autenticidade confirmada. Se o fato narrado não for infração nem crime, ela é **arquivada por falta de objeto**.',
-            'Nota: o STJ admite PAD a partir de denúncia anônima, se houver apuração prévia (Súmula 611) **[não conferido]**. Na prova de nível médio, siga a letra do art. 144, salvo se a questão falar em jurisprudência.'),
+            'Nota: o STJ admite PAD a partir de denúncia anônima, se houver apuração prévia (Súmula 611 do STJ). Na prova de nível médio, siga a letra do art. 144, salvo se a questão falar em jurisprudência.'),
           pare: {
             p: 'Chega por escrito, assinada, uma denúncia de que um servidor usa roupa informal às sextas. O que acontece?',
             r: 'É arquivada por falta de objeto: o fato não é infração disciplinar nem crime (art. 144, parágrafo único).',
@@ -158,7 +158,7 @@
           },
         },
       ],
-      vizinho: 'Rito sumário (art. 133): acumulação ilegal de cargos tem rito próprio, mais rápido: comissão de **2** servidores estáveis, defesa em **5 dias**, julgamento em **5 dias**, conclusão em **30 dias + 15**. O mesmo rito vale para abandono de cargo e inassiduidade (art. 140) **[não conferido]**. Se a questão fala em acumulação, abandono ou faltas, desconfie dos números do PAD comum.',
+      vizinho: 'Rito sumário (art. 133): acumulação ilegal de cargos tem rito próprio, mais rápido: comissão de **2** servidores estáveis, defesa em **5 dias**, julgamento em **5 dias**, conclusão em **30 dias + 15**. O mesmo rito vale para abandono de cargo e inassiduidade (art. 140). Se a questão fala em acumulação, abandono ou faltas, desconfie dos números do PAD comum.',
       caso: {
         titulo: 'No IF: notebooks somem do almoxarifado',
         passos: [
@@ -766,7 +766,7 @@
             '- O prazo começa na data em que o fato **se tornou conhecido**, não na data em que aconteceu.',
             '- Se a infração também é **crime**, valem os prazos da **lei penal**.',
             '- Abrir **sindicância** ou instaurar **processo disciplinar** **interrompe** a prescrição até a decisão final. Cessada a interrupção, o prazo **começa a correr** novamente.',
-            '- Nota: o STJ entende que o prazo volta a correr após 140 dias da abertura, mesmo sem decisão (Súmula 635) **[não conferido]**. Em questão de letra da lei, use o art. 142.'),
+            '- Nota: o STJ entende que o prazo volta a correr após 140 dias da abertura, mesmo sem decisão (Súmula 635 do STJ). Em questão de letra da lei, use o art. 142.'),
           lei: [
             { ref: 'Art. 142, I a III', texto: 'em **5 (cinco) anos**, quanto às infrações puníveis com demissão, cassação [...] e destituição de cargo em comissão; em **2 (dois) anos**, quanto à suspensão; em **180 (cento e oitenta) dias**, quanto à advertência.' },
           ],

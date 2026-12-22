@@ -29,7 +29,7 @@
         ['LOA (lei orçamentária anual)', 'a lei que prevê as receitas e fixa as despesas do ano.'],
         ['Dotação', 'o valor que a LOA reserva para um gasto específico. É a "verba" do item.'],
         ['Crédito orçamentário x crédito adicional', 'o orçamentário é a autorização que já veio na LOA; o adicional é a que se acrescenta depois.'],
-        ['Exercício financeiro', 'o ano do orçamento, de 1º de janeiro a 31 de dezembro (Lei 4.320, art. 34) **[não conferido]**.'],
+        ['Exercício financeiro', 'o ano do orçamento, de 1º de janeiro a 31 de dezembro (Lei 4.320, art. 34: coincide com o ano civil).'],
         ['Decreto e medida provisória', 'decreto é ato do chefe do Executivo (presidente, governador, prefeito); medida provisória é ato do presidente com força de lei, examinado depois pelo Congresso.'],
         ['Superávit financeiro', 'o que sobrou do ano anterior: ativo financeiro (dinheiro e direitos de curto prazo) menos passivo financeiro (contas a pagar de curto prazo).'],
         ['Excesso de arrecadação', 'quanto se arrecadou acima do previsto, somando mês a mês.'],

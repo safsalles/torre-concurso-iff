@@ -377,7 +377,7 @@
         ['O prazo para decidir o recurso pode ser prorrogado com justificativa explícita.', 'Verdadeira: são mais 30 dias, desde que o motivo esteja escrito (art. 59, § 2º).'],
         ['Medida que impugne a validade do ato é exercício do direito de anular.', 'Verdadeira: basta a autoridade contestar o ato dentro dos 5 anos para o direito não se perder (art. 54, § 2º).']]),
 
-    ficha('leg-improb-atos', 7, 'Atos de improbidade', 'Lei 8.429/1992, arts. 9º e 11', 'Enriquecimento ilícito: auferir, mediante ato doloso, vantagem patrimonial indevida em razão do cargo (art. 9º). Contra os princípios: ação ou omissão dolosa que viole honestidade, imparcialidade e legalidade, numa das condutas listadas, como negar publicidade aos atos oficiais (art. 11).',
+    ficha('leg-improb-atos', 7, 'Atos de improbidade', 'Lei 8.429/1992, arts. 1º, 9º e 11', 'Enriquecimento ilícito: auferir, mediante ato doloso, vantagem patrimonial indevida em razão do cargo (art. 9º). Contra os princípios: ação ou omissão dolosa que viole honestidade, imparcialidade e legalidade, numa das condutas listadas, como negar publicidade aos atos oficiais (art. 11).',
       ['Após a Lei 14.230/2021, os atos de improbidade que importam enriquecimento ilícito exigem',
         ['conduta dolosa', 'Dolo é a vontade de alcançar o resultado ilícito. Sem ele não há improbidade (arts. 1º e 9º).'],
         ['dolo ou culpa', 'A forma culposa foi retirada da lei em 2021. Descuido não é mais improbidade.'],
@@ -637,7 +637,7 @@
         ['A acessibilidade vale tanto para a zona urbana quanto para a rural.', 'Verdadeira: o conceito cita expressamente as duas (art. 3º, I).'],
         ['Desenho universal inclui recursos de tecnologia assistiva.', 'Verdadeira: o conceito termina com "incluindo os recursos de tecnologia assistiva" (art. 3º, II).']]),
 
-    ficha('leg-acess-leis', 11, 'Atendimento prioritário e barreiras', 'Lei 10.048/2000, art. 1º, e Lei 10.098/2000, art. 2º', 'Art. 1º As pessoas com deficiência, as pessoas com transtorno do espectro autista, as pessoas idosas com idade igual ou superior a 60 (sessenta) anos, as gestantes, as lactantes, as pessoas com criança de colo, os obesos, as pessoas com mobilidade reduzida e os doadores de sangue terão atendimento prioritário [...]. § 2º Os doadores de sangue terão direito a atendimento prioritário após todos os demais beneficiados [...], mediante apresentação de comprovante de doação, com validade de 120 (cento e vinte) dias.',
+    ficha('leg-acess-leis', 11, 'Atendimento prioritário e barreiras', 'Lei 10.048/2000, art. 1º, e Lei 10.098/2000, arts. 2º e 7º', 'Art. 1º As pessoas com deficiência, as pessoas com transtorno do espectro autista, as pessoas idosas com idade igual ou superior a 60 (sessenta) anos, as gestantes, as lactantes, as pessoas com criança de colo, os obesos, as pessoas com mobilidade reduzida e os doadores de sangue terão atendimento prioritário [...]. § 2º Os doadores de sangue terão direito a atendimento prioritário após todos os demais beneficiados [...], mediante apresentação de comprovante de doação, com validade de 120 (cento e vinte) dias.',
       ['Pela Lei 10.048/2000, os doadores de sangue têm atendimento prioritário',
         ['depois dos demais beneficiados, com comprovante válido por 120 dias', 'Eles entram na prioridade, mas atrás dos outros grupos da lista (art. 1º, § 2º).'],
         ['antes dos demais beneficiados, com comprovante válido por 120 dias', 'A validade está certa, mas o doador vem depois dos outros grupos.'],

@@ -719,8 +719,8 @@
           id: 'greve', titulo: '3. Greve', artigos: 'CF, art. 37, VII',
           texto: L(
             'A Constituição reconhece o direito de greve do servidor civil, a ser exercido nos termos e limites de uma **lei específica**. A banca troca por "lei complementar": é falso.',
-            'Como essa lei não foi editada, o STF mandou aplicar, no que couber, a lei de greve do setor privado (Lei 7.783/1989) **[não conferido]**.',
-            'Participar de greve não é, por si, falta grave nem abandono de cargo **[não conferido]**.'),
+            'Como essa lei não foi editada, o STF mandou aplicar, no que couber, a lei de greve do setor privado (Lei 7.783/1989), com as adaptações ao serviço público (STF, MI 670, 708 e 712).',
+            'A simples adesão à greve não é falta grave (Súmula 316 do STF).'),
           lei: [{ ref: 'CF, art. 37, VII', texto: 'o direito de greve será exercido nos termos e nos limites definidos em **lei específica**' }],
           pare: {
             p: '"Como não há lei específica, o servidor não pode fazer greve até que ela exista." Certo?',

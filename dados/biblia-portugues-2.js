@@ -900,8 +900,8 @@
             ],
           },
           pare: {
-            p: '"Planície alta" deu "planalto". Perdeu algo?',
-            r: 'Sim: parte das bases sumiu na junção. É aglutinação.',
+            p: '"Plano" + "alto" deu "planalto". Perdeu algo?',
+            r: 'Sim: o "o" final de "plano" sumiu na junção. É aglutinação.',
           },
         },
       ],

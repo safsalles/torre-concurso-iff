@@ -91,7 +91,7 @@
       { tipo: 'caso', fonte: 'CF/88, art. 5º, LXX', trecho: 'LXX - o mandado de segurança coletivo pode ser impetrado por: a) partido político com representação no Congresso Nacional; b) organização sindical, entidade de classe ou associação legalmente constituída e em funcionamento há pelo menos um ano, em defesa dos interesses de seus membros ou associados.',
         enunciado: 'Uma associação de servidores de um Instituto Federal, registrada em cartório há oito meses, quer impetrar mandado de segurança coletivo contra ato ilegal do reitor que atinge todos os associados. O advogado da entidade diz que basta ela estar legalmente constituída para impetrar. Pela Constituição, a associação',
         alts: [
-          ['ainda não pode, pois precisa estar em funcionamento há pelo menos um ano', 'Para a associação, a Constituição exige constituição legal e mais de um ano de funcionamento (art. 5º, LXX, b).'],
+          ['ainda não pode, pois precisa estar em funcionamento há pelo menos um ano', 'Para a associação, a Constituição exige constituição legal e pelo menos um ano de funcionamento (art. 5º, LXX, b).'],
           ['pode, pois já está legalmente constituída, como disse o advogado', 'É a ideia do advogado. Falta o outro requisito: um ano de funcionamento.'],
           ['pode, pois qualquer cidadão pode impetrar esse mandado', 'Qualquer cidadão pode propor ação popular. O mandado coletivo tem lista fechada de autores.'],
           ['não pode, pois só partido político impetra mandado coletivo', 'Partido com representação no Congresso pode, mas sindicatos e associações também.'],
@@ -1168,7 +1168,7 @@
 
     'leg-sinaes': [
       { tipo: 'assertivas', fonte: 'Lei 10.861/2004, arts. 5º, 8º e 11', trecho: 'Art. 5º, § 5º O ENADE é componente curricular obrigatório dos cursos de graduação, sendo inscrita no histórico escolar do estudante somente a sua situação regular com relação a essa obrigação. Art. 11, I - [...] assegurada a participação de todos os segmentos da comunidade universitária e da sociedade civil organizada, e vedada a composição que privilegie a maioria absoluta de um dos segmentos.',
-        enunciado: 'Analise as afirmativas sobre o SINAES:\nI. Os resultados individuais do ENADE são divulgados com o nome do aluno.\nII. Na Comissão Própria de Avaliação (CPA), nenhum segmento pode ter maioria absoluta.\nIII. A CONAES é quem realiza as avaliações.\nIV. O ENADE é componente curricular obrigatório dos cursos de graduação.\nEstá correto o que se afirma em:',
+        enunciado: 'Analise as afirmativas sobre o SINAES:\nI. Os resultados individuais do ENADE são divulgados com o nome do aluno.\nII. Na Comissão Própria de Avaliação (CPA), nenhum segmento pode ter maioria absoluta.\nIII. A CONAES é quem realiza as avaliações.\nIV. O ENADE é componente curricular obrigatório dos cursos de graduação, exceto Medicina, que faz o Enamed.\nEstá correto o que se afirma em:',
         alts: [
           ['Apenas II e IV.', 'I errada: é vedada a identificação nominal. II certa: a composição é equilibrada. III errada: quem realiza é o INEP; a CONAES coordena. IV certa: o histórico registra só a situação regular.'],
           ['Apenas I e II.', 'Inclui a I, que é falsa: o resultado é entregue só ao aluno, sem divulgação com o nome.'],

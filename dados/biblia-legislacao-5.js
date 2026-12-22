@@ -171,7 +171,7 @@
         {
           id: 'quem', titulo: '1. Quem tem prioridade', artigos: 'Lei 10.048, art. 1º',
           texto: L(
-            'A lista atual tem nove grupos:',
+            'A lista atual tem nove grupos (alguns dividem a mesma linha abaixo):',
             '- pessoas com deficiência, com TEA e com mobilidade reduzida;',
             '- idosos com **60 anos ou mais**;',
             '- gestantes, lactantes e pessoas com criança de colo;',
