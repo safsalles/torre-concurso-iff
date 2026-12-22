@@ -37,7 +37,11 @@
       assuntos, leitura, recordes,
     };
     if (dias) junto.dias = dias;
-    if (!a.boneco && b.boneco) { junto.boneco = b.boneco; junto.prova = b.prova; }
+    // Boneco e prova: vale a troca mais recente; aparelho sem boneco recebe o do outro.
+    if ((!a.boneco && b.boneco) || (b.bonecoEm || 0) > (a.bonecoEm || 0)) {
+      junto.boneco = b.boneco; junto.prova = b.prova;
+      if (b.bonecoEm) junto.bonecoEm = b.bonecoEm;
+    }
     return junto;
   }
 

@@ -11,11 +11,57 @@
   let relogio;
 
   let nuvem = null;
-  const salvar = () => {
+  const salvarLocal = () => {
     const texto = Salvar.serializar(progresso, partida), quando = Date.now();
     if (!semSalvar) try { localStorage.setItem(CHAVE, texto); localStorage.setItem(CHAVE + '-quando', quando); } catch { /* sem espaço: segue sem salvar */ }
     nuvem?.gravar(texto, quando);
   };
+  const salvar = () => { salvarLocal(); agendarSinc(); };
+
+  // ---------- Sincronização automática entre aparelhos (Supabase, js/sincronia.js) ----------
+  const CFG_SINC = window.SINCRONIA?.url && window.SINCRONIA?.chaveApi ? window.SINCRONIA : null;
+  let chaveSinc = null;
+  try { chaveSinc = CFG_SINC && localStorage.getItem(CHAVE + '-sinc'); } catch { /* sem localStorage: sem sincronizar */ }
+  const sinc = { estado: '', quando: null };
+  let esperaSinc = null, rodando = false, denovo = false;
+  const naTorre = () => !!document.querySelector('#tela .ceu');
+  const hora = (d) => d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const textoSinc = () => ({
+    indo: 'Sincronizando com seus aparelhos…',
+    ok: sinc.quando && `Sincronizado com seus aparelhos às ${hora(sinc.quando)}.`,
+    erro: 'Sem conexão com a nuvem: o progresso fica salvo aqui e sincroniza quando a internet voltar.',
+  })[sinc.estado] || '';
+  const mostrarSinc = () => { const e = document.getElementById('sinc'); if (e) e.textContent = textoSinc(); };
+  function agendarSinc() {
+    if (!chaveSinc) return;
+    clearTimeout(esperaSinc);
+    esperaSinc = setTimeout(sincronizar, 4000);
+  }
+  // Devolve true quando chegou coisa nova de outro aparelho.
+  async function sincronizar() {
+    if (!CFG_SINC || !chaveSinc || !window.Sincronia) return false;
+    if (rodando) { denovo = true; return false; }
+    rodando = true; sinc.estado = 'indo'; mostrarSinc();
+    let mudou = false;
+    try {
+      for (let i = 0; i < 3; i++) {
+        denovo = false;
+        const r = await Sincronia.sincronizar(progresso, chaveSinc, CFG_SINC);
+        // Junta com o progresso atual: o que foi respondido durante a sincronização não se perde.
+        const junto = Levar.mesclar(progresso, r.progresso);
+        if (!Sincronia.igual(junto, progresso)) { progresso = junto; mudou = true; salvarLocal(); }
+        if (!denovo) break;
+      }
+      sinc.estado = 'ok'; sinc.quando = new Date();
+    } catch (e) { console.warn('sincronização:', e); sinc.estado = 'erro'; }
+    rodando = false; mostrarSinc();
+    return mudou;
+  }
+  document.addEventListener('visibilitychange', async () => {
+    if (!chaveSinc) return;
+    if (document.visibilityState === 'hidden') { clearTimeout(esperaSinc); sincronizar(); }
+    else if (await sincronizar() && naTorre()) inicio();
+  });
   const $ = (id) => document.getElementById(id);
 
   // Todo texto entra por textContent: o banco nunca é interpretado como HTML.
@@ -92,7 +138,7 @@
       botao('Ler na bíblia', biblia),
       vencidas > 0 && botao(`Revisar hoje (${vencidas} vencida${vencidas > 1 ? 's' : ''})`, porAssunto),
       botao('Customizar boneco e prova', () => personalizar(false)),
-      botao('Levar meu progresso (celular ↔ PC)', levar),
+      botao('Sincronizar celular e PC', levar),
     ].filter(Boolean);
     itens[0].classList.add('primeiro');
     const hud = (rotulo, valor) => el('span', {}, rotulo, el('b', { textContent: valor }));
@@ -103,6 +149,7 @@
       el('h1', {}, 'Torre do', el('br'), 'concurso IFF'),
       el('p', { textContent: lugar }),
       aviso && el('p', { className: 'fraco', textContent: aviso }),
+      chaveSinc && el('p', { className: 'fraco', id: 'sinc', textContent: textoSinc() }),
       el('div', { className: 'hud' },
         hud('Pontos', String(pontos)), hud('Título', titulo.nome),
         hud('Sequência', `${progresso.dias?.seguidos || 0} dia(s)`), hud('Prova em', `${faltam} dias`)),
@@ -176,6 +223,58 @@
   }
 
   // ---------- Levar o progresso entre aparelhos ----------
+  function blocoSinc() {
+    const status = el('p', { role: 'status' });
+    if (chaveSinc) {
+      return [
+        el('h2', { textContent: 'Sincronização ligada neste aparelho' }),
+        el('p', { className: 'fraco', id: 'sinc', textContent: textoSinc() }),
+        el('p', { textContent: 'Para ligar em outro aparelho: abra o jogo nele, venha nesta tela e cole esta chave em "Já criei a chave em outro aparelho". Guarde a chave: quem tiver ela vê e muda o seu progresso.' }),
+        el('p', { className: 'chave', textContent: chaveSinc }),
+        el('p', { className: 'passos' },
+          botao('Copiar a chave', async () => {
+            try { await navigator.clipboard.writeText(chaveSinc); status.textContent = 'Chave copiada.'; } catch { status.textContent = 'Copie a chave à mão: ' + chaveSinc; }
+          }, { className: 'principal' }),
+          navigator.share && botao('Enviar…', () => navigator.share({ text: chaveSinc }).catch(() => {})),
+          botao('Sincronizar agora', async () => { await sincronizar(); status.textContent = ''; })),
+        status,
+        el('details', {}, el('summary', { textContent: 'Desligar neste aparelho' }),
+          el('p', { textContent: 'O progresso continua aqui e na nuvem; este aparelho só para de sincronizar.' }),
+          el('p', {}, botao('Desligar', () => {
+            try { localStorage.removeItem(CHAVE + '-sinc'); } catch { /* nada a apagar */ }
+            chaveSinc = null; sinc.estado = ''; levar();
+          }))),
+      ];
+    }
+    const campo = el('input', { className: 'campo', placeholder: 'XXXXX-XXXXX-XXXXX-XXXXX', ariaLabel: 'Sua chave pessoal', autocapitalize: 'characters', autocomplete: 'off', spellcheck: false });
+    const ligarCom = async (chave) => {
+      status.textContent = 'Sincronizando…';
+      chaveSinc = chave;
+      await sincronizar();
+      if (sinc.estado !== 'ok') {
+        chaveSinc = null; sinc.estado = '';
+        status.textContent = 'Não consegui falar com a nuvem. Confira a internet e tente de novo.';
+        return;
+      }
+      try { localStorage.setItem(CHAVE + '-sinc', chave); } catch { /* segue só nesta visita */ }
+      levar();
+    };
+    return [
+      el('h2', { textContent: 'Sincronização automática' }),
+      el('p', { textContent: 'Ligue uma vez em cada aparelho e pronto: o progresso fica igual no celular e no PC, sozinho. Cada pessoa tem a própria chave.' }),
+      el('span', { className: 'rotulo', textContent: 'Primeiro aparelho' }),
+      el('p', {}, botao('Criar minha chave', () => ligarCom(Sincronia.novaChave()), { className: 'principal' })),
+      el('span', { className: 'rotulo', textContent: 'Já criei a chave em outro aparelho' }),
+      campo,
+      el('p', {}, botao('Ligar com esta chave', () => {
+        const c = Sincronia.limparChave(campo.value);
+        if (!c) { status.textContent = 'Essa chave não está completa: são 4 grupos de 5 letras e números.'; return; }
+        ligarCom(c);
+      })),
+      status,
+    ];
+  }
+
   function levar() {
     const saida = el('textarea', { className: 'codigo', readOnly: true, rows: 4, hidden: true, ariaLabel: 'Código do progresso deste aparelho' });
     const acoes = el('p', { className: 'passos' });
@@ -202,13 +301,15 @@
         resultado.textContent = `Pronto, juntei os dois. Leituras feitas neste aparelho: ${antes} antes, ${Object.keys(progresso.leitura || {}).length} agora. Pontos: ${progresso.pontos || 0}.`;
       } catch (e) { resultado.textContent = e.message; }
     }, { className: 'principal' });
+    const porCodigo = [
+      el('p', { textContent: 'Sem sincronização, cada aparelho guarda o próprio save. Para juntar: gere o código num aparelho, mande para você mesmo e cole no outro. O jogo fica com o melhor dos dois lados, sem perder nada.' }),
+      el('h3', { textContent: '1. Levar deste aparelho' }), el('p', {}, gerar), saida, acoes, avisoSaida,
+      el('h3', { textContent: '2. Trazer de outro aparelho' }), entrada, el('p', {}, juntar), resultado,
+    ];
     mostrar(
       abas('jogar'),
-      el('h1', { textContent: 'Levar meu progresso' }),
-      el('p', { textContent: 'Cada aparelho guarda o próprio save. Para juntar: gere o código num aparelho, mande para você mesmo e cole no outro. O jogo fica com o melhor dos dois lados, sem perder nada.' }),
-      el('h2', { textContent: '1. Levar deste aparelho' }), el('p', {}, gerar), saida, acoes, avisoSaida,
-      el('h2', { textContent: '2. Trazer de outro aparelho' }), entrada, el('p', {}, juntar), resultado,
-      el('p', { className: 'fraco', textContent: 'Para os dois aparelhos ficarem iguais, faça nos dois sentidos: leve do celular para o PC e depois do PC para o celular.' }),
+      el('h1', { textContent: 'Sincronizar celular e PC' }),
+      ...(CFG_SINC ? [...blocoSinc(), el('details', { className: 'caixa' }, el('summary', { textContent: 'Sem internet? Levar por código' }), ...porCodigo)] : porCodigo),
       el('p', {}, botao('Voltar à torre', inicio)),
     );
     scrollTo(0, 0);
@@ -223,7 +324,7 @@
     const grupos = el('div');
     const falta = el('p', { className: 'fraco' });
     const pronto = botao(primeira ? 'Começar a subir' : 'Salvar', () => {
-      progresso = { ...progresso, boneco: cfg, prova };
+      progresso = { ...progresso, boneco: cfg, prova, bonecoEm: Date.now() };
       salvar();
       inicio();
     }, { className: 'principal' });
@@ -573,8 +674,8 @@
 
   async function ligar() {
     // Página antiga em cache pode não carregar a torre: busca o arquivo antes de desenhar.
-    for (const [nome, arq] of [['Levar', 'levar'], ['Boneco', 'boneco'], ['Torre', 'torre']]) if (!window[nome]) await new Promise((ok) => document.head.append(el('script', { src: `js/${arq}.js?v=` + Date.now(), onload: ok, onerror: ok })));
-    if (!window.claude?.use) return inicio();
+    for (const [nome, arq] of [['Levar', 'levar'], ['Sincronia', 'sincronia'], ['Boneco', 'boneco'], ['Torre', 'torre']]) if (!window[nome]) await new Promise((ok) => document.head.append(el('script', { src: `js/${arq}.js?v=` + Date.now(), onload: ok, onerror: ok })));
+    if (!window.claude?.use) return comecar();
     mostrar(el('p', { textContent: 'Carregando seu progresso…' }));
     nuvem = await Nuvem.abrir(window.claude);
     const quandoLocal = semSalvar ? 0 : Number(localStorage.getItem(CHAVE + '-quando')) || 0;
@@ -585,6 +686,17 @@
     }
     if (nuvem && semSalvar) aviso = '';
     if (!nuvem && !semSalvar) aviso = 'Seu progresso fica salvo neste navegador.';
+    comecar();
+  }
+
+  async function comecar() {
+    if (chaveSinc) {
+      aviso = '';
+      mostrar(el('p', { textContent: 'Sincronizando seu progresso…' }));
+      await Promise.race([sincronizar(), new Promise((ok) => setTimeout(ok, 6000))]);
+    } else if (CFG_SINC && !semSalvar && !window.claude?.use) {
+      aviso = 'Seu progresso fica salvo neste navegador. Para jogar no celular e no PC, use "Sincronizar celular e PC".';
+    }
     inicio();
   }
   ligar();
