@@ -25,45 +25,113 @@
     return e;
   }
   const botao = (texto, aoClicar, props, ...filhos) => el('button', { type: 'button', textContent: texto, onclick: aoClicar, ...props }, ...filhos);
-  const mostrar = (...nos) => { clearInterval(relogio); $('tela').replaceChildren(...nos.filter(Boolean)); };
+  const mostrar = (...nos) => { clearInterval(relogio); window.onresize = null; $('tela').className = ''; $('tela').replaceChildren(...nos.filter(Boolean)); };
   const questaoAtual = () => {
     const q = partida.questoes[partida.pos];
     const f = fichas.find((x) => x.id === q.fichaId);
     return { q, f, v: f.versoes.find((x) => x.id === q.versaoId) };
   };
 
+  // ---------- Tela inicial: a torre ----------
+  const PROVA = new Date(2027, 3, 4);
+  const ANDARES = [['portugues', 'Português'], ['legislacao', 'Legislação'], ['esp402', 'Gestão 402'], ['esp305', 'Técnico 305']];
+  const tempoTxt = (seg) => `${Math.floor(seg / 60)} min${seg % 60 ? ' ' + (seg % 60) + ' s' : ''}`;
+  let escolha = null;
+
   function inicio() {
-    const modalidade = el('select', { id: 'modalidade' }, ...Object.entries(NOMES).map(([v, t]) => el('option', { value: v, textContent: t })));
-    modalidade.value = 'legislacao';
-    const modo = el('select', { id: 'modo' }, ...Object.entries(MODOS).map(([v, m]) =>
-      el('option', { value: v, textContent: `${ROTULOS[v]}: ${m.erros} erro(s), ${Math.floor(m.seg / 60)} min${m.seg % 60 ? " " + (m.seg % 60) + " s" : ""} por questão` })));
-    modo.value = 'normal';
-    const comecar = botao('▶ Começar partida', () => {
-      if (emCurso() && !comecar.dataset.confirma) {
-        comecar.dataset.confirma = 1;
-        comecar.textContent = 'Descartar a partida em curso e começar outra';
+    const andares = ANDARES.map(([tema, nome]) => ({ tema, nome,
+      itens: fichas.filter((f) => f.tema === tema).map((f) => ({ id: f.id, estado: estadoFicha(f.id) })) }));
+    const k = Torre.andarAtual(andares);
+    if (!escolha) escolha = { modalidade: andares[k]?.tema || 'completa402', modo: 'normal' };
+    const lugar = k < andares.length ? `Você está no andar ${k + 1}, ${andares[k].nome}. A prova fica no topo.`
+      : 'Você chegou à sala da prova: hora do simulado completo.';
+    const pontos = progresso.pontos || 0;
+    const titulo = Pontos.titulo(pontos);
+    const faltam = Math.max(0, Math.ceil((PROVA - new Date()) / 864e5));
+    const vencidas = Leitura.hoje(BIB(), progresso, hoje()).revisar.length;
+    const fraco = Pontos.pontoFraco(fichas, progresso);
+    const recordes = progresso.recordes || [];
+    const zeradas = Object.keys(progresso.zeradas).map((x) => x.split('|')).filter(([a]) => NOMES[a]).map(([a, b]) => `${NOMES[a]} (${ROTULOS[b]})`);
+
+    const tagsMat = el('div', { className: 'tags' }), tagsModo = el('div', { className: 'tags' });
+    const motivo = el('p', { className: 'fraco' });
+    const subir = botao('', () => {
+      if (emCurso() && !subir.dataset.confirma) {
+        subir.dataset.confirma = 1;
+        subir.textContent = 'Descartar a partida em curso e subir de novo';
         return;
       }
-      iniciar(modalidade.value, modo.value);
-    }, { id: 'comecar', className: 'principal' });
-    const motivo = el('p', { className: 'fraco' });
-    modalidade.onchange = () => {
-      const r = Motor.disponivel(fichas, EDITAL, modalidade.value, progresso);
-      comecar.disabled = !r.ok;
+      iniciar(escolha.modalidade, escolha.modo);
+    });
+    const tag = (texto, on, ir) => botao(texto, ir, { className: on ? 'tag on' : 'tag', ariaPressed: String(on) });
+    const desenharEscolha = () => {
+      tagsMat.replaceChildren(...Object.entries(NOMES).map(([v, t]) => tag(t, v === escolha.modalidade, () => { escolha.modalidade = v; desenharEscolha(); })));
+      tagsModo.replaceChildren(...Object.entries(MODOS).map(([v, m]) => tag(`${ROTULOS[v]} · ${m.erros} erro(s) · ${tempoTxt(m.seg)}`, v === escolha.modo, () => { escolha.modo = v; desenharEscolha(); })));
+      const r = Motor.disponivel(fichas, EDITAL, escolha.modalidade, progresso);
+      delete subir.dataset.confirma;
+      subir.disabled = !r.ok;
+      subir.textContent = `Subir: partida de ${NOMES[escolha.modalidade]} (${ROTULOS[escolha.modo]})`;
       motivo.textContent = r.ok ? '' : 'Ainda não dá para jogar: ' + r.motivo + '.';
     };
-    const zeradas = Object.keys(progresso.zeradas).map((k) => k.split('|')).filter(([a]) => NOMES[a]).map(([a, b]) => `${NOMES[a]} (${ROTULOS[b]})`);
-    mostrar(
-      abas('jogar'),
-      el('h1', { textContent: 'Torre do concurso IFF' }),
-      aviso && el('p', { className: 'caixa', textContent: aviso }),
-      emCurso() && el('p', {}, botao(`Continuar: ${nomePartida()}, questão ${partida.pos + 1}`, jogo)),
-      el('div', { className: 'caixa' }, el('p', {}, modalidade, ' ', modo), comecar, motivo),
-      ...painel(),
+    const itens = [
+      emCurso() && botao(`Continuar: ${nomePartida()}, questão ${partida.pos + 1}`, jogo),
+      subir,
+      botao('Treinar um assunto', porAssunto),
+      botao('Ler na bíblia', biblia),
+      vencidas > 0 && botao(`Revisar hoje (${vencidas} vencida${vencidas > 1 ? 's' : ''})`, porAssunto),
+    ].filter(Boolean);
+    itens[0].classList.add('primeiro');
+    const hud = (rotulo, valor) => el('span', {}, rotulo, el('b', { textContent: valor }));
+
+    const cv = el('canvas', { role: 'img', ariaLabel: `Torre do concurso. ${lugar} Toque numa janela para abrir o assunto.` });
+    const ceu = el('div', { className: 'ceu' }, cv);
+    mostrar(ceu, el('div', { className: 'painel' },
+      el('h1', {}, 'Torre do', el('br'), 'concurso IFF'),
+      el('p', { textContent: lugar }),
+      aviso && el('p', { className: 'fraco', textContent: aviso }),
+      el('div', { className: 'hud' },
+        hud('Pontos', String(pontos)), hud('Título', titulo.nome),
+        hud('Sequência', `${progresso.dias?.seguidos || 0} dia(s)`), hud('Prova em', `${faltam} dias`)),
+      titulo.proximo && el('p', { className: 'fraco', textContent: `Faltam ${titulo.faltam} pontos para ${titulo.proximo}.` }),
+      el('ul', { className: 'menu' }, ...itens.map((b) => el('li', {}, b))),
+      motivo,
+      el('span', { className: 'rotulo', textContent: 'Matéria' }), tagsMat,
+      el('span', { className: 'rotulo', textContent: 'Dificuldade' }), tagsModo,
+      el('span', { className: 'rotulo', textContent: 'Janelas da torre' }),
+      el('p', { className: 'legenda' }, ...Object.entries(ESTADOS).map(([e, v]) => el('span', { className: `ponto ${e}`, textContent: v }))),
+      fraco && el('p', {}, el('strong', { textContent: 'Ponto fraco: ' }), `${fraco.assunto} (${fraco.ok} acerto(s) em ${fraco.tent} tentativas)`),
+      el('span', { className: 'rotulo', textContent: 'Melhores partidas' }),
+      recordes.length
+        ? el('ol', { className: 'recordes' }, ...recordes.map((r) => el('li', { textContent: `${r.pontos} pontos · ${NOMES[r.modalidade]}, ${ROTULOS[r.modo]}` })))
+        : el('p', { className: 'fraco', textContent: 'Jogue uma partida para entrar aqui.' }),
       el('p', { className: 'fraco', textContent: 'Já zerado: ' + (zeradas.join(', ') || 'nada ainda') }),
-    );
-    modalidade.onchange();
+    ));
+    $('tela').className = 'casa';
+    desenharEscolha();
     aviso = '';
+
+    // O canvas acompanha o formato do céu: a largura em pixels do jogo sai da proporção da tela.
+    let p, W;
+    const pintar = () => {
+      const H = Torre.planta(andares).H;
+      W = Math.max(110, Math.round(H * ceu.clientWidth / Math.max(1, ceu.clientHeight)));
+      p = Torre.desenhar(cv, andares, W);
+      ceu.querySelectorAll('.rotulo').forEach((x) => x.remove());
+      const rotulos = [...p.pisos.map((q, i) => [q.y + q.h / 2, andares[i].nome, i === k]), [p.topo.y + p.topo.h / 2, 'Prova 04/04', k === andares.length]];
+      for (const [y, nome, aqui] of rotulos) ceu.append(el('span', { className: aqui ? 'rotulo aqui' : 'rotulo', textContent: nome,
+        style: `right:${(100 - (p.tx - 4) / W * 100).toFixed(2)}%;top:${(y / p.H * 100).toFixed(2)}%` }));
+    };
+    cv.onclick = (ev) => {
+      const r = cv.getBoundingClientRect();
+      const t = Torre.tocar(p, (ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * p.H);
+      if (!t) return;
+      if (t.id) return abrirAssunto(t.id);
+      escolha.modalidade = t.andar < andares.length ? andares[t.andar].tema : 'completa402';
+      desenharEscolha();
+      subir.focus();
+    };
+    pintar();
+    window.onresize = pintar;
   }
 
   const nomePartida = () => NOMES[partida.modalidade] || 'Assunto: ' + (fichas.find((f) => f.id === partida.fichaIds?.[0])?.assunto || '');
@@ -76,41 +144,8 @@
   }
 
   const hoje = () => new Date().toLocaleDateString('sv-SE');
-  const TEMAS = { portugues: ['Português', '📖'], legislacao: ['Legislação', '⚖️'], esp402: ['Gestão (402)', '🏛️'], esp305: ['Técnico (305)', '🗂️'] };
+  const TEMAS = { portugues: ['Português'], legislacao: ['Legislação'], esp402: ['Gestão (402)'], esp305: ['Técnico (305)'] };
   const barra = (fracao) => el('div', { className: 'barra' }, el('div', { style: `width:${Math.round(fracao * 100)}%` }));
-
-  function painel() {
-    const pontos = progresso.pontos || 0;
-    const t = Pontos.titulo(pontos);
-    const dias = progresso.dias?.seguidos || 0;
-    const fraco = Pontos.pontoFraco(fichas, progresso);
-    const recordes = progresso.recordes || [];
-    return [
-      el('div', { className: 'perfil' },
-        el('div', {}, el('strong', { textContent: t.nome }),
-          el('div', { className: 'fraco', textContent: `${pontos} pontos` + (t.proximo ? ` · faltam ${t.faltam} para ${t.proximo}` : '') })),
-        dias > 0 && el('div', { className: 'tempo', textContent: `🔥 ${dias} dia(s) seguido(s)` })),
-      el('div', { className: 'cartoes' }, ...Object.entries(TEMAS).map(([tema, [nome, icone]]) => {
-        const n = Pontos.nivelTema(fichas, progresso, tema);
-        return el('button', { type: 'button', className: `cartao ${tema}`, onclick: () => escolher(tema) },
-          el('span', { className: 'icone', textContent: icone }), el('strong', { textContent: nome }),
-          el('span', { className: 'fraco', textContent: `Nível ${n.nivel} · ${n.dominados} de ${n.total} assuntos dominados` }),
-          barra(n.fracao));
-      })),
-      fraco && el('div', { className: 'caixa' }, el('strong', { textContent: `Ponto fraco: ${fraco.assunto}` }),
-        el('div', { className: 'fraco', textContent: `${TEMAS[fraco.tema][0]} · ${fraco.ok} acerto(s) em ${fraco.tent} tentativas` })),
-      el('div', { className: 'caixa' }, el('strong', { textContent: '🏆 Suas melhores partidas' }),
-        recordes.length
-          ? el('ol', {}, ...recordes.map((r) => el('li', { textContent: `${r.pontos} pontos · ${NOMES[r.modalidade]}, ${ROTULOS[r.modo]}` })))
-          : el('div', { className: 'fraco', textContent: 'Jogue uma partida para entrar no ranking.' })),
-    ];
-  }
-
-  function escolher(tema) {
-    $('modalidade').value = tema;
-    $('modalidade').onchange();
-    $('comecar').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
 
   function responder(escolha) {
     const antes = partida;
@@ -171,9 +206,9 @@
     const abrir = (texto, ...nos) => el('details', {}, el('summary', { textContent: texto }), ...nos);
     const mostradas = [u.certaNaTela, ...(u.errou ? [u.escolha] : [])];
     const outras = [0, 1, 2, 3, 4].filter((i) => !mostradas.includes(i));
-    const simples = window.SIMPLES?.[q.fichaId] && el('p', { className: 'simples' }, el('strong', { textContent: '💡 Em palavras simples: ' }), SIMPLES[q.fichaId]);
+    const simples = window.SIMPLES?.[q.fichaId] && el('p', { className: 'simples' }, el('strong', { textContent: 'Em palavras simples: ' }), SIMPLES[q.fichaId]);
     const morta = partida.estado === 'morta';
-    return el('div', { className: 'caixa' },
+    return el('div', { className: 'correcao' },
       el('p', {}, el('strong', { textContent: titulo })),
       u.errou && u.escolha !== null && u.escolha !== u.certaNaTela && porque('Você marcou', u.escolha),
       porque(pedeFalsa ? 'A falsa era a' : 'Certa', u.certaNaTela),
@@ -254,7 +289,7 @@
     const dia = hoje();
     const h = Leitura.hoje(BIB(), progresso, dia);
     const nome = (id) => BIB()[id].titulo;
-    const item = (id, rotulo) => botao(`${rotulo}: ${nome(id)}`, () => abrirAssunto(BIB()[id].fichas[0]), { className: 'alt' });
+    const item = (id, rotulo) => botao(`${rotulo}: ${nome(id)}`, () => abrirAssunto(BIB()[id].fichas[0]), { className: 'indice' });
     const porTema = Object.entries(TEMAS).map(([tema, [nomeTema]]) => {
       const lista = fichas.filter((f) => f.tema === tema);
       const dom = lista.filter((f) => estadoFicha(f.id) === 'dominado').length;
@@ -398,7 +433,7 @@
   function reler(q, v) {
     const id = entradaDe(q.fichaId);
     const s = id && BIB()[id].secoes.find((x) => x.id === BIB()[id].mapa?.[v.id]);
-    return s && el('p', {}, botao('📖 Reler na bíblia: ' + s.titulo, () => ler(id, s.id)));
+    return s && el('p', {}, botao('Reler na bíblia: ' + s.titulo, () => ler(id, s.id)));
   }
 
   async function ligar() {
