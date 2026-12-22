@@ -37,19 +37,31 @@
   const ANDARES = [['portugues', 'Português'], ['legislacao', 'Legislação'], ['esp402', 'Gestão 402'], ['esp305', 'Técnico 305']];
   const tempoTxt = (seg) => `${Math.floor(seg / 60)} min${seg % 60 ? ' ' + (seg % 60) + ' s' : ''}`;
   let escolha = null;
+  // A prova de cada pessoa: define os andares da torre, as matérias, o mapa e a bíblia.
+  const PROVAS = {
+    ambas: { nome: '402 e 305 (as duas)', temas: ['portugues', 'legislacao', 'esp402', 'esp305'], completa: 'completa402' },
+    402: { nome: 'Só a 402 (nível superior)', temas: ['portugues', 'legislacao', 'esp402'], completa: 'completa402' },
+    305: { nome: 'Só a 305 (nível médio)', temas: ['portugues', 'legislacao', 'esp305'], completa: 'completa305' },
+  };
+  const perfil = () => PROVAS[progresso.prova] || PROVAS.ambas;
+  const modalidadesPerfil = () => Object.keys(NOMES).filter((m) => perfil().temas.includes(m) || (m.startsWith('completa') && (progresso.prova !== '402' || m === 'completa402') && (progresso.prova !== '305' || m === 'completa305')));
+  // Bíblia só com as leituras da prova escolhida.
+  const BIBP = () => Object.fromEntries(Object.entries(BIB()).filter(([, b]) => !PROVAS[progresso.prova] || progresso.prova === 'ambas' || b.cargos.includes(progresso.prova)));
 
   function inicio() {
-    const andares = ANDARES.map(([tema, nome]) => ({ tema, nome,
+    if (!progresso.boneco) return personalizar(true);
+    const andares = ANDARES.filter(([tema]) => perfil().temas.includes(tema)).map(([tema, nome]) => ({ tema, nome,
       itens: fichas.filter((f) => f.tema === tema).map((f) => ({ id: f.id, estado: estadoFicha(f.id) })) }));
     const k = Torre.andarAtual(andares);
-    if (!escolha) escolha = { modalidade: andares[k]?.tema || 'completa402', modo: 'normal' };
-    const lugar = k < andares.length ? `Você está no andar ${k + 1}, ${andares[k].nome}. A prova fica no topo.`
-      : 'Você chegou à sala da prova: hora do simulado completo.';
+    if (!escolha || !modalidadesPerfil().includes(escolha.modalidade)) escolha = { modalidade: andares[k]?.tema || perfil().completa, modo: escolha?.modo || 'normal' };
+    const altura = Boneco.subida(andares);
+    const lugar = `Você subiu ${Math.round(altura * 100)}% da torre. ` + (k < andares.length ? `Andar a dominar agora: ${andares[k].nome}.` : 'Chegou à sala da prova: hora do simulado completo.');
     const pontos = progresso.pontos || 0;
     const titulo = Pontos.titulo(pontos);
     const faltam = Math.max(0, Math.ceil((PROVA - new Date()) / 864e5));
-    const vencidas = Leitura.hoje(BIB(), progresso, hoje()).revisar.length;
-    const fraco = Pontos.pontoFraco(fichas, progresso);
+    const vencidas = Leitura.hoje(BIBP(), progresso, hoje()).revisar.length;
+    const fraco0 = Pontos.pontoFraco(fichas, progresso);
+    const fraco = fraco0 && perfil().temas.includes(fraco0.tema) ? fraco0 : null;
     const recordes = progresso.recordes || [];
     const zeradas = Object.keys(progresso.zeradas).map((x) => x.split('|')).filter(([a]) => NOMES[a]).map(([a, b]) => `${NOMES[a]} (${ROTULOS[b]})`);
 
@@ -65,7 +77,7 @@
     });
     const tag = (texto, on, ir) => botao(texto, ir, { className: on ? 'tag on' : 'tag', ariaPressed: String(on) });
     const desenharEscolha = () => {
-      tagsMat.replaceChildren(...Object.entries(NOMES).map(([v, t]) => tag(t, v === escolha.modalidade, () => { escolha.modalidade = v; desenharEscolha(); })));
+      tagsMat.replaceChildren(...modalidadesPerfil().map((v) => [v, NOMES[v]]).map(([v, t]) => tag(t, v === escolha.modalidade, () => { escolha.modalidade = v; desenharEscolha(); })));
       tagsModo.replaceChildren(...Object.entries(MODOS).map(([v, m]) => tag(`${ROTULOS[v]} · ${m.erros} erro(s) · ${tempoTxt(m.seg)}`, v === escolha.modo, () => { escolha.modo = v; desenharEscolha(); })));
       const r = Motor.disponivel(fichas, EDITAL, escolha.modalidade, progresso);
       delete subir.dataset.confirma;
@@ -79,6 +91,7 @@
       botao('Treinar um assunto', porAssunto),
       botao('Ler na bíblia', biblia),
       vencidas > 0 && botao(`Revisar hoje (${vencidas} vencida${vencidas > 1 ? 's' : ''})`, porAssunto),
+      botao('Seu boneco e sua prova', () => personalizar(false)),
     ].filter(Boolean);
     itens[0].classList.add('primeiro');
     const hud = (rotulo, valor) => el('span', {}, rotulo, el('b', { textContent: valor }));
@@ -112,10 +125,17 @@
 
     // O canvas acompanha o formato do céu: a largura em pixels do jogo sai da proporção da tela.
     let p, W;
-    const pintar = () => {
-      const H = Torre.planta(andares).H;
-      W = Math.max(110, Math.round(H * ceu.clientWidth / Math.max(1, ceu.clientHeight)));
-      p = Torre.desenhar(cv, andares, W);
+    let agora = altura;
+    const pintar = (a = agora, soCena = false) => {
+      // Os nomes dos andares precisam de espaço à esquerda: se faltar, o céu cresce e a torre encolhe.
+      const cw = ceu.clientWidth, ch = Math.max(1, ceu.clientHeight);
+      const base = Torre.planta(andares), fonte = Math.min(16, Math.max(11, innerWidth * 0.013));
+      const livre = cw - 2 * (fonte * 8.5 + 14);
+      const extra = livre > 0 ? Math.max(0, base.tw * ch / livre - base.H) : 0;
+      const H = base.H + Math.round(extra);
+      W = Math.max(110, Math.round(H * cw / ch));
+      p = Torre.desenhar(cv, andares, W, { boneco: progresso.boneco, altura: a, extra });
+      if (soCena) return;
       ceu.querySelectorAll('.rotulo').forEach((x) => x.remove());
       const rotulos = [...p.pisos.map((q, i) => [q.y + q.h / 2, andares[i].nome, i === k]), [p.topo.y + p.topo.h / 2, 'Prova 04/04', k === andares.length]];
       for (const [y, nome, aqui] of rotulos) ceu.append(el('span', { className: aqui ? 'rotulo aqui' : 'rotulo', textContent: nome,
@@ -126,12 +146,82 @@
       const t = Torre.tocar(p, (ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * p.H);
       if (!t) return;
       if (t.id) return abrirAssunto(t.id);
-      escolha.modalidade = t.andar < andares.length ? andares[t.andar].tema : 'completa402';
+      escolha.modalidade = t.andar < andares.length ? andares[t.andar].tema : perfil().completa;
       desenharEscolha();
       subir.focus();
     };
-    pintar();
-    window.onresize = pintar;
+    // Subida animada desde a altura da última visita.
+    const vista = Math.min(progresso.alturaVista ?? 0, altura);
+    const calmo = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (altura - vista > 0.001 && !calmo) {
+      agora = vista;
+      pintar(vista);
+      const t0 = performance.now(), dur = 1500;
+      const passo = (t) => {
+        if (!cv.isConnected) return;
+        const f = Math.min(1, (t - t0) / dur);
+        agora = vista + (altura - vista) * (1 - (1 - f) ** 3);
+        pintar(agora, true);
+        if (f < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    } else pintar();
+    if (progresso.alturaVista !== altura) { progresso = { ...progresso, alturaVista: altura }; salvar(); }
+    window.onresize = () => pintar();
+  }
+
+  // ---------- Montar o boneco e escolher a prova ----------
+  function personalizar(primeira) {
+    let cfg = Boneco.normalizar(progresso.boneco);
+    let prova = PROVAS[progresso.prova] ? progresso.prova : (primeira ? null : 'ambas');
+    const E = 10;
+    const previa = el('canvas', { width: (Boneco.L + 2) * E, height: (Boneco.A + 1) * E, className: 'previa', role: 'img', ariaLabel: 'Seu boneco' });
+    const grupos = el('div');
+    const falta = el('p', { className: 'fraco' });
+    const pronto = botao(primeira ? 'Começar a subir' : 'Salvar', () => {
+      progresso = { ...progresso, boneco: cfg, prova };
+      salvar();
+      inicio();
+    }, { className: 'principal' });
+    const rot = (t) => el('span', { className: 'rotulo', textContent: t });
+    const desenhar = () => {
+      const ctx = previa.getContext('2d');
+      ctx.clearRect(0, 0, previa.width, previa.height);
+      Boneco.desenhar(ctx, E, Math.floor(E / 2), cfg, E);
+      const muda = (campo, v) => () => { cfg = { ...cfg, [campo]: v }; desenhar(); };
+      const tags = (lista, campo) => el('div', { className: 'tags' }, ...Object.entries(lista).map(([v, t]) =>
+        botao(t, muda(campo, v), { className: cfg[campo] === v ? 'tag on' : 'tag', ariaPressed: String(cfg[campo] === v) })));
+      const cores = (lista, campo, nome) => el('div', { className: 'cores' }, ...lista.map((item, i) => {
+        const [rotulo, hex] = Array.isArray(item) ? item : [`${nome} ${i + 1}`, item];
+        return botao('', muda(campo, i), { className: cfg[campo] === i ? 'cor on' : 'cor', title: rotulo, ariaLabel: rotulo, ariaPressed: String(cfg[campo] === i), style: `background:${hex}` });
+      }));
+      const clube = Boneco.CLUBES.includes(cfg.roupa);
+      grupos.replaceChildren(...[
+        rot('Corpo'), tags(Boneco.CORPOS, 'corpo'),
+        rot('Pele'), cores(Boneco.PELES, 'pele', 'Tom de pele'),
+        rot('Cabelo'), tags(Boneco.CABELOS, 'cabelo'),
+        cfg.cabelo !== 'careca' && rot('Cor do cabelo'), cfg.cabelo !== 'careca' && cores(Boneco.CORES_CABELO, 'corCabelo'),
+        rot('Roupa'), tags(Boneco.ROUPAS, 'roupa'),
+        !clube && rot('Cor da camisa'), !clube && cores(Boneco.CAMISAS, 'camisa'),
+        !clube && rot('Cor da calça'), !clube && cores(Boneco.CALCAS, 'calca'),
+        rot('Sua prova'),
+        el('div', { className: 'tags' }, ...Object.entries(PROVAS).map(([v, x]) =>
+          botao(x.nome, () => { prova = v; desenhar(); }, { className: prova === v ? 'tag on' : 'tag', ariaPressed: String(prova === v) }))),
+      ].filter(Boolean));
+      pronto.disabled = !prova;
+      falta.textContent = prova ? '' : 'Escolha a sua prova para começar.';
+    };
+    mostrar(
+      !primeira && abas('jogar'),
+      el('div', { className: 'editor' },
+        el('div', { className: 'palco' }, previa),
+        el('div', {},
+          el('h1', { textContent: primeira ? 'Monte seu boneco' : 'Seu boneco e sua prova' }),
+          el('p', { textContent: primeira ? 'Antes de subir a torre, monte o boneco que vai subir por você e diga qual prova vai fazer. Dá para mudar depois, no menu.' : 'Tudo combina com tudo: qualquer roupa com qualquer corpo, pele e cabelo.' }),
+          grupos, falta,
+          el('p', { className: 'passos' }, pronto, !primeira && botao('Cancelar', inicio)))));
+    desenhar();
+    scrollTo(0, 0);
   }
 
   const nomePartida = () => NOMES[partida.modalidade] || 'Assunto: ' + (fichas.find((f) => f.id === partida.fichaIds?.[0])?.assunto || '');
@@ -287,10 +377,10 @@
 
   function porAssunto() {
     const dia = hoje();
-    const h = Leitura.hoje(BIB(), progresso, dia);
+    const h = Leitura.hoje(BIBP(), progresso, dia);
     const nome = (id) => BIB()[id].titulo;
     const item = (id, rotulo) => botao(`${rotulo}: ${nome(id)}`, () => abrirAssunto(BIB()[id].fichas[0]), { className: 'indice' });
-    const porTema = Object.entries(TEMAS).map(([tema, [nomeTema]]) => {
+    const porTema = Object.entries(TEMAS).filter(([tema]) => perfil().temas.includes(tema)).map(([tema, [nomeTema]]) => {
       const lista = fichas.filter((f) => f.tema === tema);
       const dom = lista.filter((f) => estadoFicha(f.id) === 'dominado').length;
       return el('section', { className: 'caixa' },
@@ -341,12 +431,12 @@
   }
 
   function biblia() {
-    const escritas = Object.keys(BIB());
+    const escritas = Object.keys(BIBP());
     mostrar(
       abas('biblia'),
       el('h1', { textContent: 'Bíblia' }),
       el('p', { className: 'fraco', textContent: `${escritas.length} assunto(s) escrito(s). Cada leitura termina numa checagem: o assunto só conta como lido se você acertar 4 de 5.` }),
-      ...Object.entries(TEMAS).map(([tema, [nomeTema]]) => {
+      ...Object.entries(TEMAS).filter(([tema]) => perfil().temas.includes(tema)).map(([tema, [nomeTema]]) => {
         const lista = escritas.filter((id) => fichaPorId(BIB()[id].fichas[0])?.tema === tema);
         return lista.length && el('section', { className: 'caixa' }, el('h2', { textContent: nomeTema }),
           ...lista.map((id) => {
@@ -438,7 +528,7 @@
 
   async function ligar() {
     // Página antiga em cache pode não carregar a torre: busca o arquivo antes de desenhar.
-    if (!window.Torre) await new Promise((ok) => document.head.append(el('script', { src: 'js/torre.js?v=' + Date.now(), onload: ok, onerror: ok })));
+    for (const [nome, arq] of [['Boneco', 'boneco'], ['Torre', 'torre']]) if (!window[nome]) await new Promise((ok) => document.head.append(el('script', { src: `js/${arq}.js?v=` + Date.now(), onload: ok, onerror: ok })));
     if (!window.claude?.use) return inicio();
     mostrar(el('p', { textContent: 'Carregando seu progresso…' }));
     nuvem = await Nuvem.abrir(window.claude);

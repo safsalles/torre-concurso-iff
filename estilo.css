@@ -70,6 +70,17 @@ main.casa { max-width: none; padding: 0; display: grid; grid-template-columns: m
 .nao-lido { --c: #3a2a2a; } .lido { --c: #7fb8ff; } .praticado { --c: #ff9d3a; } .dominado { --c: #ffe066; }
 .recordes { margin: 4px 0 0; padding-left: 22px; }
 
+/* ---------- Montar o boneco ---------- */
+.editor { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; }
+.palco { position: sticky; top: 20px; background: #bfe4f4; border: 4px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta); padding: 10px 10px 0; }
+.previa { display: block; image-rendering: pixelated; width: 160px; height: auto; }
+.cores { display: flex; flex-wrap: wrap; gap: 10px; }
+.cor { width: 38px; height: 38px; padding: 0; border: 3px solid var(--tinta); box-shadow: none; }
+.cor.on { outline: 3px solid var(--tijolo); outline-offset: 3px; }
+.cor:hover:enabled { filter: brightness(1.08); }
+.cor:active:enabled { transform: none; box-shadow: none; }
+@media (max-width: 620px) { .editor { grid-template-columns: 1fr; gap: 16px; } .palco { position: static; justify-self: center; } .previa { width: 120px; } }
+
 /* ---------- Partida ---------- */
 .topo { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; font-size: 1.1rem; letter-spacing: .03em; }
 .tempo { color: var(--tijolo); font-variant-numeric: tabular-nums; font-family: var(--pixel); font-weight: 400; }

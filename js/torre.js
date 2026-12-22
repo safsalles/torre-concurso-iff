@@ -14,10 +14,11 @@
     return i < 0 ? andares.length : i;
   }
 
-  function planta(andares, W = 160) {
+  // extra: céu a mais no alto, para a torre ficar menor quando a tela é estreita.
+  function planta(andares, W = 160, extra = 0) {
     const tw = COLS * (JW + GAP) + GAP + 6, tx = Math.round(W / 2 - tw / 2);
     const alturas = andares.map((a) => Math.ceil(a.itens.length / COLS) * (JH + GAP) + GAP + 8);
-    const H = CHAO + alturas.reduce((s, h) => s + h, 0) + SALA + CEU;
+    const H = CHAO + alturas.reduce((s, h) => s + h, 0) + SALA + CEU + Math.max(0, Math.round(extra));
     let y = H - CHAO;
     const pisos = [], janelas = [];
     andares.forEach((a, k) => {
@@ -41,8 +42,16 @@
     return y >= p.topo.y && y < p.topo.y + p.topo.h ? { id: null, andar: p.pisos.length } : null;
   }
 
-  function desenhar(cv, andares, W = 160) {
-    const p = planta(andares, W), { H, tx, tw } = p, c = cv.getContext('2d');
+  // Pés do boneco: altura 0 é o chão, 1 é a porta da sala da prova (aí ele sai da escada e fica na porta).
+  function pes(p, altura) {
+    const base = p.pisos.length ? p.pisos[0].y + p.pisos[0].h : p.H - CHAO;
+    const porta = p.topo.y + p.topo.h;
+    const a = Math.max(0, Math.min(1, altura || 0));
+    return { x: a >= 1 ? Math.round(p.tx + p.tw / 2 - 7) : p.tx + p.tw - 5, y: Math.round(base - a * (base - porta)) };
+  }
+
+  function desenhar(cv, andares, W = 160, op = {}) {
+    const p = planta(andares, W, op.extra), { H, tx, tw } = p, c = cv.getContext('2d');
     const px = (x, y, w, h, cor) => { c.fillStyle = cor; c.fillRect(Math.floor(x), Math.floor(y), w, h); };
     cv.width = W; cv.height = H;
     const faixa = H / COR.ceu.length;
@@ -73,19 +82,15 @@
     const bx = tx + tw / 2;
     px(bx, t - 26, 1, 22, '#d8d0c0'); px(bx + 1, t - 26, 10, 6, '#e0463c'); px(bx + 1, t - 21, 8, 2, '#b8322a');
 
-    // Escada pela lateral e o bonequinho no andar atual (ou na porta da prova).
+    // Escada pela lateral e o boneco na altura que já subiu.
     const base = p.pisos[0] ? p.pisos[0].y + p.pisos[0].h : H - CHAO;
     for (let yy = t + SALA; yy < base; yy += 3) px(tx + tw, yy, 4, 1, COR.escada);
-    const k = andarAtual(andares);
-    const gx = k < p.pisos.length ? tx + tw + 2 : bx - 3;
-    const gy = k < p.pisos.length ? p.pisos[k].y + p.pisos[k].h - 13 : t + SALA - 10;
-    const boneco = ['..hhh..', '..hhh..', '.skkks.', '..kkk..', '.bbbbb.', 'sbbbbbs', '.bbbbb.', '.pp.pp.', '.pp.pp.', '.dd.dd.'];
-    const cor = { h: '#3a2516', s: '#f0c8a0', k: '#f0c8a0', b: '#2f7f5f', p: '#30324a', d: '#1a1a24' };
-    boneco.forEach((l, yy) => [...l].forEach((ch, xx) => ch !== '.' && px(gx + xx, gy + yy, 1, 1, cor[ch])));
+    const B = raiz.Boneco;
+    if (B) { const f = pes(p, op.altura); B.desenhar(c, f.x, f.y - B.A, op.boneco || B.PADRAO, 1); }
     return p;
   }
 
-  const Torre = { andarAtual, planta, tocar, desenhar, JANELA };
+  const Torre = { andarAtual, planta, tocar, pes, desenhar, JANELA };
   if (typeof module !== 'undefined' && module.exports) module.exports = Torre;
   else raiz.Torre = Torre;
 })(typeof window !== 'undefined' ? window : globalThis);
