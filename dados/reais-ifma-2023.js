@@ -2,6 +2,7 @@
 // Formato em js/juntar.js. A primeira alternativa é a certa; o jogo embaralha.
 (function (raiz) {
   const O = (n, extra = '') => `AOCP 2023 · IFMA · Assistente em Administração · questão ${n}${extra}`;
+  const T1 = {"titulo":"O que vivi ao ficar preso no elevador","corpo":"As portas do elevador estacionado no térreo já se fechavam quando, numa corrida rápida, coloco o braço no rumo do sensor a tempo de fazê-las reabrirem. Entro ainda ofegante no cubículo vazio, não sem antes soltar um “que sorte!” em voz baixa.\n\nSou apaixonado por elevadores vazios. O intervalo do térreo até o andar escolhido é sempre o momento oportuno do dia para dar uma ajeitada no cabelo no espelho, olhar as mensagens ainda não visualizadas e respirar. Mas não hoje.\n\nO elevador parou no meu andar, o 25º, mas as portas não se abriram. Espero, estranhando o delay, e nada. Alguns instantes depois, o ventilador de teto para. Era isso: eu estava preso em um elevador enguiçado.\n\nDesato a tocar o interfone, mas, no lugar de uma voz humana, só recebo uma luzinha que pisca insistentemente. Do nada, me vem a palavra “claustrofobia” – do latim, claustro phobos: medo de lugares fechados. Eu não tinha aquilo, mas sentia que meus pulmões já puxavam o ar de maneira irregular.\n\nSento, levanto, sento novamente, dou voltas só de meias dentro do cubículo de metal. Exatos uma hora e cinquenta minutos se passam até que um funcionário abre a porta, com o elevador já no térreo e me encontra no chão abraçado às minhas pernas. Ainda um pouco trêmulo e puxando o ar com força, caminho até a recepcionista: “Onde ficam as escadas mesmo?”","fonte":"Ton Paulo, Jornal Opção, 20 nov. 2019. Disponível em: jornalopcao.com.br/ultimas-noticias/o-que-vivi-ao-ficar-preso-no-elevador-221327/"};
   const REAIS = [
     { ficha: 'por-regencia', origem: O(4), tipo: 'direta',
       enunciado: 'Considerando a regência adequada à norma-padrão, assinale a alternativa que apresenta uma reescrita correta para o excerto "Onde ficam as escadas mesmo?".',
@@ -237,6 +238,60 @@
         ['Ortografia.', 'Ortografia é a grafia correta das palavras.'],
         ['Formatação.', 'Formatação não é parte da gramática.'],
       ], fonte: 'Gramática: sintaxe' },
+    { ficha: 'por-sintaxe', origem: O(2), tipo: 'texto', texto: T1,
+      enunciado: 'Qual é a relação sintático-semântica estabelecida entre as orações "O que vivi ao ficar preso no elevador"?',
+      alts: [
+        ['Tempo.', '"Ao ficar preso" = quando fiquei preso: oração reduzida temporal.'],
+        ['Adição.', 'Não há soma de fatos com "e".'],
+        ['Lugar.', '"No elevador" indica lugar, mas a relação entre as orações é de tempo.'],
+        ['Oposição.', 'Não há contraste entre as orações.'],
+        ['Condição.', 'Não é "se ficasse preso"; o fato aconteceu.'],
+      ], fonte: 'Orações reduzidas de infinitivo: "ao" + infinitivo = tempo' },
+    { ficha: 'por-interpretacao', origem: O(3), tipo: 'texto', texto: T1,
+      enunciado: 'A partir da leitura do texto, é correto afirmar que o autor',
+      alts: [
+        ['permaneceu por quase duas horas preso no elevador.', 'Foi "exatos uma hora e cinquenta minutos".'],
+        ['não tentou pedir socorro, visto que teve uma crise de claustrofobia.', 'Ele tocou o interfone e diz que não tinha claustrofobia.'],
+        ['é apaixonado por elevadores vazios porque não gosta de interagir com os vizinhos.', 'Gosta deles para se ajeitar no espelho, ver mensagens e respirar; vizinhos não são citados.'],
+        ['foi resgatado quando o elevador estava em seu andar, o 25º.', 'Quando o funcionário abriu a porta, o elevador já estava no térreo.'],
+        ['machucou o braço ao entrar no elevador.', 'Ele só pôs o braço no sensor para a porta reabrir.'],
+      ], fonte: 'Interpretação: localizar informação explícita' },
+    { ficha: 'por-tipologia', origem: O(6), tipo: 'texto', texto: T1,
+      enunciado: 'O texto "O que vivi ao ficar preso no elevador" se organiza a partir do modo',
+      alts: [
+        ['narrativo.', 'Conta um fato em sequência, com narrador, tempo, lugar e desfecho.'],
+        ['injuntivo.', 'Não dá instruções ao leitor.'],
+        ['expositivo.', 'Não explica um tema de forma impessoal.'],
+        ['descritivo.', 'Há descrições, mas o que organiza o texto é a sequência de ações.'],
+        ['argumentativo.', 'Não defende uma tese.'],
+      ], fonte: 'Tipologia textual: narração' },
+    { ficha: 'por-significacao', origem: O(8), tipo: 'texto', texto: T1,
+      enunciado: 'Sobre o excerto "Eu não tinha aquilo, mas sentia que meus pulmões já puxavam o ar de maneira irregular.", assinale a alternativa correta.',
+      alts: [
+        ['A expressão "de maneira irregular" poderia ser substituída por "irregularmente" sem prejudicar a sintaxe ou o sentido do excerto.', 'Locução adverbial de modo e advérbio de modo equivalentes.'],
+        ['O uso da vírgula é opcional.', 'A vírgula antes do "mas" que liga orações adversativas é a pontuação esperada pela norma.'],
+        ['O termo "puxavam" tem a mesma classificação e o mesmo sentido que em "Puxa! Fiquei triste que ele não veio".', 'No excerto é verbo; em "Puxa!" é interjeição.'],
+        ['O verbo "puxar" é homônimo de "puchar", pois ambos têm a mesma pronúncia e significados distintos.', '"Puchar" não existe na língua.'],
+        ['O referente de "aquilo" não está expresso no texto e deve ser inferido pelo leitor.', '"Aquilo" retoma "claustrofobia", dita na frase anterior.'],
+      ], fonte: 'Significação e classes: locução adverbial, interjeição, referência' },
+    { ficha: 'por-locucoes', origem: O(9), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa que analisa corretamente o excerto "Desato a tocar o interfone [...]".',
+      alts: [
+        ['O verbo "desatar" é um verbo auxiliar que indica o início da ação de "tocar".', '"Desatar a" = começar de repente a: aspecto incoativo.'],
+        ['A locução "desato a tocar" poderia ser substituída por "toco" sem modificar o sentido.', 'Perde-se a ideia de começar a tocar de repente, sem parar.'],
+        ['O prefixo "des-" de "desato" tem sentido de negação; o vocábulo significa "não ato".', 'Aqui "desatar a" é começar, não negar.'],
+        ['O verbo "tocar" poderia ser substituído pelo antônimo "destocar" sem prejuízo.', '"Destocar" com esse sentido não existe.'],
+        ['A palavra "interfone" é formada por derivação prefixal, com "in-" + "terfone".', 'É "inter-" (entre) + "fone".'],
+      ], fonte: 'Locuções verbais: auxiliares de aspecto (começar a, pôr-se a, desatar a)' },
+    { ficha: 'por-sintaxe', origem: O(10), tipo: 'texto', texto: T1,
+      enunciado: 'Qual é a relação sintático-semântica estabelecida entre as orações "Sento, levanto, sento novamente, dou voltas só de meias dentro do cubículo de metal."?',
+      alts: [
+        ['Adição.', 'Orações coordenadas assindéticas que somam ações.'],
+        ['Concessão.', 'Não há "embora" ou ideia de obstáculo.'],
+        ['Lugar.', '"Dentro do cubículo" é adjunto de lugar; a relação entre as orações é outra.'],
+        ['Causa.', 'Uma ação não é causa da outra.'],
+        ['Oposição.', 'As ações não se contrapõem.'],
+      ], fonte: 'Coordenação assindética aditiva' },
   ];
   if (typeof module !== 'undefined') module.exports = REAIS;
   else raiz.REAIS = (raiz.REAIS || []).concat(REAIS);

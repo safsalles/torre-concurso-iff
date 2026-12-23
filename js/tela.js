@@ -417,6 +417,7 @@
         el('span', { textContent: `erros que ainda cabem: ${vidas} · ${partida.pontos || 0} pontos` }), tempo),
       barra(partida.pos / partida.questoes.length),
       el('p', { className: 'fraco', textContent: v.origem ? `Questão real · ${v.origem}` : 'Questão inédita · criada para o jogo, no estilo da AOCP' }),
+      v.texto && textoBase(v.texto),
       el('p', { className: 'enunciado', textContent: v.enunciado }),
       ...alternativas,
       u && correcao(q, v),
@@ -430,6 +431,14 @@
     };
     relogio = setInterval(tique, 500);
     tique();
+  }
+
+  // Texto-base das questões reais de interpretação: aberto, com rolagem própria.
+  function textoBase(t) {
+    return el('details', { className: 'texto-base', open: true },
+      el('summary', { textContent: t.titulo ? `Texto: ${t.titulo}` : 'Texto da questão' }),
+      ...t.corpo.split(/\n\s*\n/).map((p) => el('p', { textContent: p })),
+      el('p', { className: 'fraco', textContent: t.fonte }));
   }
 
   function correcao(q, v) {

@@ -101,6 +101,8 @@ main.casa { max-width: none; padding: 0; display: grid; grid-template-columns: m
 .correcao button { margin: 6px 8px 0 0; }
 .simples { white-space: pre-line; border-left: 4px solid var(--tijolo); padding-left: 14px; }
 details { margin: 12px 0; }
+.texto-base { max-height: 48vh; overflow-y: auto; padding: 10px 16px; border-left: 4px solid var(--linha); background: #fbf6ea; line-height: 1.75; }
+.texto-base summary { position: sticky; top: -10px; background: #fbf6ea; padding: 4px 0; }
 summary { cursor: pointer; color: var(--tijolo); font-weight: 700; }
 ol, ul { margin: 8px 0; padding-left: 24px; }
 li { margin: 4px 0; }

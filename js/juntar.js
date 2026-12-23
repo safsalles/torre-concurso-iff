@@ -6,6 +6,7 @@
     id, tipo: n.tipo, enunciado: n.enunciado, alternativas: n.alts.map((a) => a[0]), correta: 0,
     porques: n.alts.map((a) => a[1]), trecho: n.trecho || f.versoes[0].trecho, fonte: n.fonte || f.versoes[0].fonte, inedita,
     ...(inedita ? {} : { origem: n.origem }),
+    ...(n.texto ? { texto: n.texto } : {}),
   });
 
   function juntar(fichas, mais, reais = []) {

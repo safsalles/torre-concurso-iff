@@ -2,6 +2,7 @@
 // Ficaram só as que seguem válidas: nada da Lei 8.666 nem dos manuais internos da UFFS.
 (function (raiz) {
   const O = (n, extra = '') => `AOCP 2019 · UFFS · Assistente em Administração · questão ${n}${extra}`;
+  const T1 = {"titulo":"Sinais da velhice: quando a moça dá lugar no ônibus","corpo":"Ando de ônibus. É o meu meio de transporte favorito. Aprendo nas viagens. Leio. Não preciso de tecnologia para encontrar um ônibus que me leve ao destino. Tenho falado muito do tempo que passa e me torna idoso. Escrevi, no passado, sobre a crise dos 40. Hoje, trato da chegada dos 60. Os sinais da velhice são claros. Outrora, quando jovem, eu não usava palavras como outrora. Depois, alunas passaram a me chamar de “senhor” e de “seu Juremir”. No ônibus, começaram a levantar para me dar o lugar”. Meninos também. Agora, ficou pior.\n\nConto a história. Eu estava em pé no ônibus. Sem aperto. Confortável. A menina viu e levantou-se. Cavalheirescamente eu fiz sinal com a mão de que ela podia continuar sentada. Não deu certo. Ela insistiu. Nada podia detê-la. Estava determinada a me ceder o lugar. Um furacão. Tentei demovê-la com elegância. Não queria falar para não demonstrar ressentimento ou humilhação. [...]\n\nEu já gritava interiormente: “Não quero esse lugar de maneira alguma”. A menina não se intimidava. Ela estava certa de cumprir o seu dever moral. Ceder o lugar para o velhinho. Rebatia: “Aceite a sua condição, reconheça a sua idade, cumpra o seu dever: sente-se”. Temi que começássemos a falar em voz alta. Era um confronto de gerações. Por um momento, refleti: por que essa situação me incomoda tanto? Não respondi. A menina já estava no corredor. O lugar vago se oferecia. A moça, sentada ao lado, continuava com as pernas no corredor abrindo passagem para a minha instalação no banco da janela. Eu me recusava a capitular. A plateia aguardava ansiosamente o desfecho. Qual seria?\n\nPor alguns minutos, ficamos os dois em pé, a menina e eu, sem nos olharmos. Foi um longo breve momento de tensão. [...]\n\nO acaso entrou em campo para resolver o impasse. Alguém se levantou noutro lugar para descer. Corri para o novo banco disponível. Era uma questão de honra. Fui salvo pela sorte. A menina ficou em pé. Não voltou para o seu lugar. O banco permaneceu vazio até que uma jovem senhora o ocupou. O tempo passou. Meus cabelos brancos me denunciam. O menino que eu sinto dentro de mim já não convence. Visto de fora, sou um velho. Preciso urgentemente me acostumar com essa ideia. O tempo de viajar em pé no ônibus passou para mim. Salvo em casos de falta de educação. O meu problema, porém, é o contrário.","fonte":"Juremir Machado da Silva, Correio do Povo (adaptado). Disponível em: correiodopovo.com.br/blogs/juremirmachado. Acesso em: 24 jun. 2019."};
   const REAIS = [
     { ficha: 'adm-principios', origem: O(21), tipo: 'direta',
       enunciado: 'O dever de publicidade dos atos dos órgãos públicos deve ser dissociado da pessoa dos administradores, impedindo que constem nomes, símbolos ou imagens que caracterizem promoção pessoal de qualquer autoridade. Essa regra decorre de qual princípio?',
@@ -102,6 +103,51 @@
         ['Decorre da cultura e é a comparação contínua com práticas das empresas líderes.', 'Isso é benchmarking.'],
         ['Decorre da cultura e consiste em dar às pessoas poder, liberdade e informação para decidir e participar.', 'Isso é empowerment.'],
       ], trecho: 'Clima organizacional: percepção coletiva do ambiente de trabalho, que reflete motivação, satisfação e relacionamento das pessoas; decorre da cultura organizacional.', fonte: 'Comportamento organizacional: cultura e clima' },
+    { ficha: 'por-interpretacao', origem: O(1), tipo: 'texto', texto: T1,
+      enunciado: 'Considerando a interpretação do texto, assinale a alternativa correta.',
+      alts: [
+        ['O narrador se sentou quando outro banco vagou para mostrar que não cederia à gentileza da menina, pois aceitar seria assumir a velhice, algo que o incomoda.', '"Corri para o novo banco disponível. Era uma questão de honra."'],
+        ['Durante a vida, o narrador nunca sentiu dificuldade em aceitar sua idade, exceto com a chegada dos 60 anos.', 'Ele conta que já escreveu sobre a crise dos 40.'],
+        ['É possível afirmar que os meninos não costumam ceder o lugar no ônibus para pessoas idosas.', 'O texto diz o contrário: "Meninos também".'],
+        ['As pessoas nos ônibus esperam que os jovens não cedam o lugar; quando cedem, todos se surpreendem.', 'A "plateia" esperava o desfecho do impasse, não se surpreendia com a gentileza.'],
+        ['Para o narrador, aceitar o lugar seria assumir a velhice, e isso o incomodou a ponto de discutir em voz alta com a menina.', 'Ele temia falar em voz alta e evitou falar para não mostrar ressentimento.'],
+      ], fonte: 'Interpretação de crônica' },
+    { ficha: 'por-tipologia', origem: O(2), tipo: 'texto', texto: T1,
+      enunciado: 'Em relação ao texto, é correto afirmar que',
+      alts: [
+        ['os verbos no presente, no último parágrafo, indicam ações e sentimentos que o narrador vive no momento atual.', '"Meus cabelos brancos me denunciam", "preciso me acostumar": o presente marca o agora do narrador.'],
+        ['os períodos curtos, como em "Era uma questão de honra. Fui salvo pela sorte.", servem para evitar conectivos como "Além disso", que não são usados em crônicas.', 'Os períodos curtos dão ritmo e tensão; e crônicas usam conectivos normalmente.'],
+        ['a linguagem não pertence ao padrão culto na maior parte do texto.', 'O texto segue a norma culta, com tom leve.'],
+        ['o eu lírico não considera o ato de ceder o lugar algo educado, tanto que isso o aborreceu.', 'Quem fala é um narrador, não um eu lírico; e o incômodo vem de ser visto como velho.'],
+        ['trata-se de um texto com sequências argumentativas, para criticar a forma de tratamento dos idosos.', 'É crônica narrativa e reflexiva, não argumentativa.'],
+      ], fonte: 'Crônica: tempos verbais e tipologia' },
+    { ficha: 'por-sinonimos', origem: O(3, ' (destaque indicado entre aspas)'), tipo: 'texto', texto: T1,
+      enunciado: 'No trecho "A moça, sentada ao lado, continuava com as pernas no corredor abrindo passagem para a minha instalação no banco da janela. Eu me recusava a capitular. A plateia aguardava ansiosamente o desfecho.", a palavra "capitular" pode ser substituída, sem alteração de sentido, por',
+      alts: [
+        ['ceder.', 'Capitular é render-se, dar-se por vencido.'],
+        ['acreditar.', 'Não tem relação com render-se.'],
+        ['sentar.', 'Sentar seria a consequência de ceder, não o sentido da palavra.'],
+        ['discutir.', 'Ele justamente evitava discutir.'],
+        ['entender.', 'Não é o sentido de capitular.'],
+      ], fonte: 'Sinonímia: vocabulário em contexto' },
+    { ficha: 'por-formacao', origem: O(4, ' (destaques indicados entre aspas)'), tipo: 'texto', texto: T1,
+      enunciado: 'Em relação às classes gramaticais e aos processos de formação de palavras, assinale a alternativa correta.',
+      alts: [
+        ['Em "Preciso urgentemente me acostumar com essa ideia.", "urgentemente" funciona como advérbio de modo e se forma por sufixação.', 'Urgente + "-mente".'],
+        ['Em "Outrora, quando jovem, eu não usava palavras como outrora.", "outrora" é advérbio de tempo formado pela justaposição de "outra" e "hora".', 'Houve perda de som (outra + hora → outrora): é aglutinação.'],
+        ['Em "Cavalheirescamente eu fiz sinal com a mão [...]", "Cavalheirescamente" é um adjetivo que indica o modo como o personagem agiu.', 'Palavra em "-mente" que indica modo é advérbio.'],
+        ['Em "Alguém se levantou noutro lugar para descer.", "noutro" é pronome demonstrativo formado por "em" + "outro".', '"Outro" é pronome indefinido.'],
+        ['Em "Ceder o lugar para o velhinho", "velhinho" é um substantivo formado por derivação parassintética.', 'Velho + "-inho": sufixação (diminutivo).'],
+      ], fonte: 'Formação de palavras: sufixação, aglutinação, justaposição' },
+    { ficha: 'por-sintaxe', origem: O(5, ' (destaques indicados entre aspas, reconstituídos)'), tipo: 'texto', texto: T1,
+      enunciado: 'Analise sintaticamente os trechos e assinale a alternativa correta.',
+      alts: [
+        ['Em "Alguém se levantou noutro lugar para descer.", o "se" funciona como objeto direto de "levantou".', 'Levantar a si mesmo: pronome reflexivo com função de objeto direto.'],
+        ['Em "O meu problema, porém, é o contrário.", "porém" é adjunto adnominal, pois caracteriza o núcleo do sujeito.', '"Porém" é conjunção adversativa deslocada.'],
+        ['Em "Eu me recusava a capitular.", o "me" é um agente apassivador que completa o sentido de "recusava".', 'É pronome de verbo pronominal (recusar-se); não há voz passiva.'],
+        ['Em "Era um confronto de gerações.", o verbo "Era" é intransitivo, pois não exige complemento.', '"Ser" aqui é verbo de ligação; "um confronto de gerações" é predicativo.'],
+        ['Em "Depois, alunas passaram a me chamar de senhor [...]", "alunas" é um sujeito composto.', 'Tem um só núcleo: sujeito simples.'],
+      ], fonte: 'Sintaxe: funções do pronome se, verbo de ligação, sujeito' },
   ];
   if (typeof module !== 'undefined') module.exports = REAIS;
   else raiz.REAIS = (raiz.REAIS || []).concat(REAIS);

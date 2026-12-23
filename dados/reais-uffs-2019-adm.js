@@ -2,6 +2,7 @@
 // Formato em js/juntar.js. A primeira alternativa é a certa; o jogo embaralha.
 (function (raiz) {
   const O = (n, extra = '') => `AOCP 2019 · UFFS · Administrador · questão ${n}${extra}`;
+  const T1 = {"titulo":"Crianças têm uma importante lição a ensinar: o hábito – e a falta de medo – de fazer perguntas","corpo":"Acho que uma das grandes contradições da nossa vida – e uma grande perda, em consequência – é o fato de que, quando mais precisamos aprender, mais temos vergonha de aprender. Já reparou? Quando somos pré-adolescentes, adolescentes, ou até mesmo jovens adultos, passamos por um período da vida em que reprimimos (a ponto de nos esquecermos dele) um dos hábitos mais saudáveis e fundamentais que cultivamos ao longo da infância: o de perguntar. Crianças, apontamos o dedo para tudo, querendo saber o que é, para que serve, como funciona.\n\n(...)\n\nMas algo acontece ali pelos nossos nove, dez anos de idade. Desenvolvemos algo que normalmente nos acompanha ao longo da adolescência e até boa parte do início da vida adulta: a vergonha de não saber. Morremos de medo de admitir nossa ignorância a respeito deste ou daquele assunto – e preferimos sufocar ou ignorar perguntas que julgamos bobas ou “burras”. Às vezes, para não nos sentirmos deixados para trás, somos capazes de fingir que entendemos alguma coisa que, na verdade, deixou nossa mente borbulhando de dúvidas; ou que conhecemos um artista, um filme ou um lugar que foi citado numa conversa, simplesmente porque todos os outros participantes parecem conhecer (bem, talvez eles também estejam fingindo).\n\n(...)\n\nTenho a sensação de que, para a maioria das pessoas, esse medo aos poucos vai passando – perto dos 30 anos, eu percebo que tenho muito menos vergonha da minha própria ignorância do que tinha aos 14 ou 21. Mas o problema está justamente aí: eu provavelmente nunca precisei tanto da ajuda dos outros, do conhecimento dos outros, da sabedoria dos outros, quanto dos 10 aos 25 anos de idade. A carência de conhecimento vai além daquele de que precisamos para ser aprovados nas séries escolares, no vestibular ou nas disciplinas da faculdade – o que mais faz falta é a sabedoria sobre a vida, sobre a carreira, sobre relacionamentos, sobre o futuro, sobre o mundo! Quanta ajuda eu poderia ter tido – e quão mais fácil minha adolescência podia ter sido – se eu tivesse sido menos tímida e mais humilde para perguntar? Humilde, sim – porque o que mais se vê são jovens arrogantes, que sequer se percebem arrogantes, mas que, do alto de seus 16 ou 17 anos, julgam saber mais que os pais, os professores, os avós, que, oras, aos 50 ou 70 anos, só podem ter mesmo ideias ultrapassadas e que não mais se aplicam a esse mundo.\n\nNão podemos ter medo de aprender – seja lá a faixa etária em que estivermos. Eu quero dizer “não ter medo” em um sentido bastante amplo: não apenas não ter medo de dizer “não sei”, “não conheço”, “não li”, “não assisti”, “nunca ouvi falar”; não apenas não ter medo de fazer perguntas que parecem estúpidas à primeira vista ou de pedir ajuda quando necessário; não apenas não ter medo de pedir que um professor ou treinador repita uma informação ou uma série de instruções – mas também não ter medo de fazer uma análise sincera de seu conhecimento e sua sabedoria, e admitir quando houver lacunas a ser preenchidas. Não ter medo de conversar de verdade com seu chefe, seu professor (até mesmo com seus pais – quanta gente só conversa o estritamente necessário com pai e mãe?): eles são pessoas como você, e podem ficar felizes em dividir um pouco do conhecimento que têm.\n\n(...)","fonte":"Marina Martini, Revista Versar (adaptado). Disponível em: revistaversar.com.br/criancas-e-suas-licoes/. Acesso em: 24 jun. 2019."};
   const REAIS = [
     { ficha: 'adm-poderes', origem: O(21), tipo: 'caso',
       enunciado: 'A relação de superioridade e subordinação entre os órgãos de um mesmo ente pode ser modificada temporariamente e, em caráter excepcional, por motivos relevantes devidamente justificados, com o deslocamento da competência atribuída a órgão hierarquicamente inferior para órgão hierarquicamente superior. Essa modificação de competência é a',
@@ -102,6 +103,51 @@
         ['Planejar.', 'Planejar define objetivos e meios.'],
         ['Pessoas.', 'Pessoas são o recurso, não uma função administrativa.'],
       ], trecho: 'Direção: função que aciona e dinamiza a organização, orientando e liderando as pessoas para os objetivos.', fonte: 'Processo administrativo: funções do administrador' },
+    { ficha: 'por-interpretacao', origem: O(1), tipo: 'texto', texto: T1,
+      enunciado: 'A partir da interpretação do texto e de seus aspectos discursivos, assinale a alternativa correta.',
+      alts: [
+        ['O uso da 1ª pessoa do plural, como em "Não podemos ter medo de aprender" e "Desenvolvemos algo que normalmente nos acompanha [...]", aproxima os interlocutores das ideias, incluindo-os.', 'O "nós" põe o leitor dentro da experiência descrita.'],
+        ['Os adultos perguntam mais para obter conhecimento técnico, deixando o conhecimento de mundo à revelia.', 'O texto diz que o que mais falta é a sabedoria sobre a vida, não que adultos perguntem mais.'],
+        ['É comum as crianças serem mais questionadoras depois dos 10 anos, quando já estão na escola.', 'É o contrário: por volta dos nove, dez anos começa a vergonha de perguntar.'],
+        ['Depois dos 30 anos, as pessoas passam a ter mais vergonha de fazer perguntas, por medo de mostrar ignorância.', 'A autora diz que perto dos 30 tem muito menos vergonha.'],
+        ['Predomina a 1ª pessoa do singular, o que dá tom intimista, mesmo sem interlocução explícita no texto.', 'Predomina o "nós", e há interlocução explícita ("Já reparou?").'],
+      ], fonte: 'Interpretação: pessoa do discurso e efeito de sentido' },
+    { ficha: 'por-coesao', origem: O(2, ' (destaque indicado entre aspas)'), tipo: 'texto', texto: T1,
+      enunciado: 'Qual é a função da locução "não apenas... mas também" no trecho "[...] não apenas não ter medo de pedir que um professor ou treinador repita uma informação [...] – mas também não ter medo de fazer uma análise sincera de seu conhecimento [...]"?',
+      alts: [
+        ['Adição.', 'Correlação aditiva: soma uma ideia à outra, com reforço.'],
+        ['Concessão.', 'Concessão seria "embora", "ainda que".'],
+        ['Proporção.', 'Proporção seria "à medida que", "quanto mais".'],
+        ['Comparação.', 'Comparação seria "como", "tal qual".'],
+        ['Conclusão.', 'Conclusão seria "portanto", "logo".'],
+      ], fonte: 'Coesão: conjunções correlativas aditivas' },
+    { ficha: 'por-classes', origem: O(3, ' (destaques indicados entre aspas; alternativa E reconstituída)'), tipo: 'texto', texto: T1,
+      enunciado: 'Em relação às classes e funções das palavras indicadas, assinale a alternativa correta.',
+      alts: [
+        ['Em "Humilde, sim – porque o que mais se vê são jovens arrogantes, que sequer se percebem arrogantes [...]", o "que" é pronome relativo que retoma "jovens", garantindo a coesão.', 'Jovens arrogantes, os quais sequer se percebem arrogantes.'],
+        ['Em "Crianças, apontamos o dedo para tudo, querendo saber o que é, para que serve, como funciona.", "como" é preposição que liga as orações com sentido de comparação.', 'Aqui "como" é advérbio interrogativo de modo (de que maneira funciona).'],
+        ['Em "Às vezes, para não nos sentirmos deixados para trás, somos capazes de fingir [...]", o primeiro "para" é conjunção que completa o sentido de "deixados".', 'Ele introduz oração de finalidade; não completa "deixados".'],
+        ['Em "Quanta ajuda eu poderia ter tido – e quão mais fácil minha adolescência podia ter sido – [...]", "Quanta" e "quão" são ambos pronomes que intensificam os termos seguintes.', '"Quão" é advérbio de intensidade, não pronome.'],
+        ['Em "Mas algo acontece ali pelos nossos nove, dez anos de idade.", "algo" é um advérbio de tempo.', '"Algo" é pronome indefinido (alguma coisa).'],
+      ], fonte: 'Classes de palavras: pronome relativo, advérbio, preposição' },
+    { ficha: 'por-pontuacao', origem: O(4), tipo: 'texto', texto: T1,
+      enunciado: 'Em relação aos sinais de pontuação do texto, assinale a alternativa correta.',
+      alts: [
+        ['Em "Não podemos ter medo de aprender – seja lá a faixa etária em que estivermos.", o travessão poderia ser substituído por vírgula sem alterar o sentido.', 'O travessão só destaca a oração seguinte; a vírgula faria o mesmo papel.'],
+        ['Em "Acho que uma das grandes contradições da nossa vida – e uma grande perda, em consequência – é o fato [...]", os travessões isolam uma exemplificação.', 'Isolam um comentário intercalado, não um exemplo.'],
+        ['As vírgulas em "Às vezes, para não nos sentirmos deixados para trás, somos capazes [...]" se devem à anteposição do adjunto adverbial de incerteza "às vezes".', '"Às vezes" indica frequência; e a segunda vírgula fecha a oração de finalidade.'],
+        ['Em "Mas o problema está justamente aí: eu provavelmente nunca precisei tanto da ajuda dos outros [...]", os dois-pontos introduzem uma enumeração.', 'Introduzem uma explicação do "problema".'],
+        ['As aspas em "bobas ou \'burras\'" e em "não ter medo de dizer \'não sei\', \'não conheço\'" foram usadas pelo mesmo motivo.', 'Em "burras" marcam ironia ou palavra que não é da autora; nas outras, reproduzem falas.'],
+      ], fonte: 'Pontuação: travessão, dois-pontos, aspas' },
+    { ficha: 'por-acentuacao', origem: O(5), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa em que as palavras, retiradas do texto, são acentuadas pelo mesmo motivo.',
+      alts: [
+        ['Consequência, etária, saudáveis.', 'Todas paroxítonas terminadas em ditongo: -cia, -ria, -eis.'],
+        ['Têm, trás, vê.', '"Têm" leva acento que marca o plural; "trás" e "vê" são monossílabos tônicos.'],
+        ['Também, trás, só.', '"Também" é oxítona em -em; os outros são monossílabos.'],
+        ['Só, é, à.', 'O acento de "à" marca a crase, não a tonicidade.'],
+        ['Hábitos, necessário, também.', 'Proparoxítona, paroxítona em ditongo e oxítona: três regras.'],
+      ], fonte: 'Acentuação: paroxítonas terminadas em ditongo' },
   ];
   if (typeof module !== 'undefined') module.exports = REAIS;
   else raiz.REAIS = (raiz.REAIS || []).concat(REAIS);

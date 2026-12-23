@@ -2,6 +2,8 @@
 // Fora: Lei 8.666, Decreto 7.892, IN 1/2019, art. 11, I, da Lei de Improbidade (revogado em 2021) e informática.
 (function (raiz) {
   const O = (n, extra = '') => `AOCP 2019 · UFPB · Assistente em Administração · questão ${n}${extra}`;
+  const T1 = {"titulo":"As cinco sementes de laranja (trecho)","corpo":"O vento gemera durante o dia todo e a chuva fustigara as janelas com tal fúria que mesmo ali, no coração da grande Londres feita de homens, éramos obrigados a afastar a mente da rotina da vida por um instante e reconhecer a presença daquelas grandes forças elementares que gritam para a humanidade através das grades de sua civilização, como animais indomáveis numa jaula. À medida que a noite se fechava, a tempestade ficava mais intensa e mais ruidosa; na chaminé, o vento chorava e soluçava como uma criança.","fonte":"Arthur Conan Doyle, Um caso de Sherlock Holmes: as cinco sementes de laranja. Tradução de Maria Luiza X. de A. Borges (adaptado)."};
+  const T2 = {"titulo":"Profissões do futuro: como a tecnologia está transformando o mercado de trabalho?","corpo":"Os avanços da tecnologia, historicamente, são um dos motores que impulsionam as transformações no mercado de trabalho. Isso porque, com novas ferramentas e novos processos, o papel dos funcionários se modifica dentro das empresas. Com ciclos de mudanças cada vez mais curtos, o que podemos esperar do futuro do trabalho?\n\nQuando pensamos em futuro do trabalho é fato presumir que as atividades relacionadas à tecnologia e ao mundo digital terão grande impacto no que diz respeito a novas profissões. Nesse sentido, novas e mais funções poderão surgir a partir de cientistas ou engenheiros de dados, especialistas em cloud computing, designer de realidade aumentada, entre outros.\n\nDe maneira geral, a tecnologia vai impactar todos os setores da economia, desde a área de saúde, ciências humanas até o setor de serviços. Se você já está com medo de perder seu emprego para uma máquina, saiba que o profissional do futuro precisa ser altamente especializado, desenvolver habilidades de adaptação, empatia e principalmente criatividade para propor soluções a problemas ainda não conhecidos. Quanto antes se começar, melhor. O futuro já está aí.","fonte":"Administradores.com.br, notícias de negócios (adaptado). Acesso em: 19 jan. 2019."};
   const REAIS = [
     { ficha: 'leg-etica', origem: O(13), tipo: 'direta',
       enunciado: 'Com base no Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal, assinale a alternativa que apresenta corretamente um dever fundamental do servidor.',
@@ -147,6 +149,96 @@
         ['O controle verifica se o projeto segue o previsto, mas não propõe ações corretivas.', 'Corrigir desvios é parte essencial do controle.'],
         ['A direção é atividade gerencial de baixa relevância no processo administrativo.', 'Sem direção, os planos não saem do papel.'],
       ], trecho: 'Processo administrativo (Fayol, revisto): planejar, organizar, dirigir e controlar. Organizar: agrupar atividades e recursos, definindo a estrutura organizacional.', fonte: 'Processo administrativo: funções do administrador' },
+    { ficha: 'por-pontuacao', origem: O(1), tipo: 'assertivas', texto: T1,
+      enunciado: 'Considerando o texto 1, analise as afirmações.\nI. Em "À medida que a noite se fechava, a tempestade ficava mais intensa e mais ruidosa [...]", o uso da vírgula é facultativo.\nPORQUE\nII. Pode-se substituir essa vírgula por ponto e vírgula, a fim de marcar uma pausa longa.',
+      alts: [
+        ['As afirmações I e II são falsas.', 'A oração adverbial antecipada deve ser separada por vírgula, e ponto e vírgula não separa a subordinada da principal.'],
+        ['As afirmações I e II são verdadeiras, e a II justifica a I.', 'As duas são falsas.'],
+        ['As afirmações I e II são verdadeiras, mas a II não justifica a I.', 'Nenhuma das duas é verdadeira.'],
+        ['A afirmação I é verdadeira, e a II é falsa.', 'Para a banca, a vírgula após oração adverbial anteposta não é facultativa.'],
+        ['A afirmação I é falsa, e a II é verdadeira.', 'Ponto e vírgula entre subordinada e principal é erro.'],
+      ], fonte: 'Pontuação: oração adverbial anteposta' },
+    { ficha: 'por-figuras', origem: O(2), tipo: 'texto', texto: T1,
+      enunciado: 'No trecho "[...] o vento chorava e soluçava como uma criança.", há duas figuras de linguagem. São elas, respectivamente:',
+      alts: [
+        ['prosopopeia e comparação.', 'O vento "chora e soluça" (ação humana) e há "como uma criança" (comparação explícita).'],
+        ['comparação e sinestesia.', 'Não há mistura de sentidos (sinestesia).'],
+        ['sinestesia e metáfora.', 'A comparação tem "como"; metáfora é implícita.'],
+        ['metáfora e hipérbole.', 'Não há exagero, e a comparação é explícita.'],
+        ['hipérbole e prosopopeia.', 'Há prosopopeia, mas não hipérbole, e a ordem está trocada.'],
+      ], fonte: 'Figuras de linguagem: prosopopeia e comparação' },
+    { ficha: 'por-classes', origem: O(3), tipo: 'texto', texto: T1,
+      enunciado: 'Qual é o tempo verbal em "O vento gemera durante o dia todo [...]"?',
+      alts: [
+        ['Pretérito mais-que-perfeito.', '"Gemera" = tinha gemido: ação anterior a outra no passado.'],
+        ['Pretérito perfeito.', 'Seria "gemeu".'],
+        ['Pretérito imperfeito.', 'Seria "gemia".'],
+        ['Futuro do presente.', 'Seria "gemerá".'],
+        ['Futuro do pretérito.', 'Seria "gemeria".'],
+      ], fonte: 'Verbos: pretérito mais-que-perfeito simples' },
+    { ficha: 'por-que-se', origem: O(4), tipo: 'texto', texto: T1,
+      enunciado: 'No trecho "[...] a presença daquelas grandes forças elementares que gritam para a humanidade [...]", o "que" é pronome relativo e exerce a função sintática de',
+      alts: [
+        ['sujeito.', 'As forças gritam: o "que" (= as quais) é o sujeito de "gritam".'],
+        ['objeto direto.', 'Ninguém grita "as forças"; elas é que gritam.'],
+        ['objeto indireto.', 'Não há preposição exigida antes do "que".'],
+        ['adjunto adverbial.', 'O "que" não indica circunstância.'],
+        ['complemento nominal.', 'Não completa nome nenhum.'],
+      ], fonte: 'Pronome relativo: função sintática' },
+    { ficha: 'por-acentuacao', origem: O(5), tipo: 'direta',
+      enunciado: 'Assinale a alternativa em que há, respectivamente: hiato, ditongo crescente, ditongo decrescente e tritongo.',
+      alts: [
+        ['Sapucaí, régua, herói, saguão.', 'Sa-pu-ca-í (hiato); ré-gua (ua, crescente); he-rói (ói, decrescente); sa-guão (uão, tritongo).'],
+        ['Pais, quarenta, chapéu, averiguou.', '"Pais" tem ditongo decrescente (ai), não hiato; hiato seria "país".'],
+        ['Freada, garantia, noite, enxaguei.', '"Garantia" tem hiato (ti-a), não ditongo crescente.'],
+        ['Moinho, madeira, quantidade, iguais.', '"Madeira" tem ditongo decrescente (ei).'],
+        ['Pinguim, tênue, vaidade, quaisquer.', '"Pinguim" tem ditongo (ui), não hiato.'],
+      ], fonte: 'Encontros vocálicos: hiato, ditongo, tritongo' },
+    { ficha: 'por-regencia', origem: O(6), tipo: 'direta',
+      enunciado: 'Sobre a regência verbal nas frases a seguir, assinale a alternativa correta.',
+      alts: [
+        ['Em "Não é a primeira vez que um filme brasileiro aspira ao Oscar.", "ao Oscar" é objeto indireto; o verbo é transitivo indireto.', 'Aspirar (desejar) pede a preposição "a".'],
+        ['Em "O professor assiste os alunos com total atenção.", "os alunos" é objeto indireto e o verbo é intransitivo.', 'Assistir (ajudar) é transitivo direto: "os alunos" é objeto direto.'],
+        ['Em "Governo assiste, inerte, à destruição da Amazônia.", "inerte" é objeto direto e o verbo é transitivo direto.', '"Inerte" é predicativo; assistir (ver) é transitivo indireto.'],
+        ['Em "Essa decisão não assiste ao juiz.", "ao juiz" é adjunto adnominal e o verbo é intransitivo.', 'Assistir (caber) é transitivo indireto: "ao juiz" é objeto indireto.'],
+        ['Em "O menino aspirou uma fumaça muito tóxica.", "uma fumaça muito tóxica" é objeto indireto e o verbo é transitivo indireto.', 'Aspirar (inalar) é transitivo direto.'],
+      ], fonte: 'Regência dos verbos assistir e aspirar' },
+    { ficha: 'por-interpretacao', origem: O(7), tipo: 'texto', texto: T2,
+      enunciado: 'A partir da leitura do texto 2, assinale a alternativa correta.',
+      alts: [
+        ['A tecnologia vai afetar diversos setores da economia, gerar novas profissões e abrir espaço para novos profissionais.', 'É o que o texto diz: impacto em todos os setores e funções novas.'],
+        ['No futuro, as novas profissões vão impactar sobremaneira os setores que se destacam em atividades ligadas à tecnologia.', 'O texto inverte a relação: a tecnologia é que vai gerar as novas profissões.'],
+        ['Os papéis dos profissionais de hoje e os dos profissionais do futuro apresentam características semelhantes.', 'O texto diz que o papel dos funcionários se modifica.'],
+        ['O avanço das tecnologias evidencia a latente problemática das relações humanas no trabalho.', 'O texto não trata de problemas nas relações humanas.'],
+        ['As máquinas vão dominar o mercado, pois as habilidades humanas têm cada vez menos espaço.', 'O texto valoriza empatia, adaptação e criatividade.'],
+      ], fonte: 'Interpretação: ideia central' },
+    { ficha: 'por-pontuacao', origem: O(8), tipo: 'texto', texto: T2,
+      enunciado: 'Sobre o emprego da pontuação no texto 2, assinale a alternativa correta.',
+      alts: [
+        ['Em "Se você já está com medo de perder seu emprego para uma máquina, saiba que [...]", a vírgula separa a oração subordinada da oração principal.', 'Oração condicional antecipada, separada da principal.'],
+        ['Em "Os avanços da tecnologia, historicamente, são um dos motores [...]", as vírgulas isolam um aposto e separam orações coordenadas.', '"Historicamente" é adjunto adverbial intercalado, não aposto.'],
+        ['Em "Isso porque, com novas ferramentas e novos processos, o papel dos funcionários se modifica [...]", a primeira vírgula separa um adjunto adverbial deslocado para o início da frase.', 'O adjunto está intercalado, depois de "Isso porque"; as vírgulas o isolam no meio.'],
+        ['Em "Nesse sentido, novas e mais funções poderão surgir [...]", a vírgula é obrigatória, pois separa adjunto adverbial curto antecipado.', 'Com adjunto adverbial curto antecipado, a vírgula é facultativa.'],
+        ['Em "Com ciclos de mudanças cada vez mais curtos, o que podemos esperar do futuro do trabalho?", a vírgula separa orações coordenadas.', 'Separa um adjunto adverbial antecipado da oração.'],
+      ], fonte: 'Pontuação: vírgula com orações e adjuntos deslocados' },
+    { ficha: 'por-classes', origem: O(9), tipo: 'texto', texto: T2,
+      enunciado: 'Assinale a alternativa correta.',
+      alts: [
+        ['Em "[...] precisa ser altamente especializado [...]", o adjetivo está no grau superlativo absoluto analítico.', 'Advérbio de intensidade + adjetivo: "altamente especializado".'],
+        ['Em "[...] novos processos [...]", o substantivo apresenta plural metafônico.', 'Plural metafônico muda o timbre do "o" tônico (ovo/óvos); não é o caso.'],
+        ['Em "Quanto antes se começar, melhor.", o pronome está associado a um verbo na voz reflexiva.', 'O "se" indetermina o sujeito; ninguém começa a si mesmo.'],
+        ['Em "Com novas ferramentas e novos processos, o papel dos funcionários se modifica [...]", o sujeito é composto.', 'O sujeito é "o papel dos funcionários": um núcleo, sujeito simples.'],
+        ['Em "[...] é fato presumir que as atividades relacionadas à tecnologia terão grande impacto [...]", o "que" é pronome relativo com função de complemento nominal.', 'É conjunção integrante: introduz o que se presume.'],
+      ], fonte: 'Grau do adjetivo, sujeito, funções do que e do se' },
+    { ficha: 'por-sinonimos', origem: O(10), tipo: 'direta',
+      enunciado: 'Assinale a alternativa que apresenta termos antônimos.',
+      alts: [
+        ['Sápido, insípido.', 'Sápido tem sabor; insípido não tem.'],
+        ['Abrir, iniciar.', 'São sinônimos em "abrir os trabalhos".'],
+        ['Vitupério, insulto.', 'Vitupério é insulto: sinônimos.'],
+        ['Escuro, sombrio.', 'Sinônimos.'],
+        ['Descriminar, legalizar.', 'Descriminar é tirar o caráter de crime: sentido próximo de legalizar.'],
+      ], fonte: 'Antonímia: vocabulário' },
   ];
   if (typeof module !== 'undefined') module.exports = REAIS;
   else raiz.REAIS = (raiz.REAIS || []).concat(REAIS);

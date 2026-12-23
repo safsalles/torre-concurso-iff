@@ -2,6 +2,7 @@
 // Formato em js/juntar.js. A primeira alternativa é a certa; o jogo embaralha.
 (function (raiz) {
   const O = (n, extra = '') => `AOCP 2019 · UFPB · Administrador · questão ${n}${extra}`;
+  const T1 = {"titulo":"Mundo de mentira","corpo":"Tem muita gente que implica com mentira, esquecendo-se de que as melhores histórias do mundo nascem delas: algumas cabeludas, outras mais inocentes, sempre invenções da mente, fruto da criatividade — ou do aperto, dependendo da situação.\n\nAdemais, se fosse tão ruim estaria na lista das pedras que Moisés recebeu aos pés do monte Sinai, entre as 10 coisas mais feias da humanidade, todas proibidas e que levam ao inferno; ficou de fora.\n\nA mentira não está nem entre os pecados capitais, que aliás eram ofensas bem antes de Cristo nascer, formando um rol de virtudes avessas, para controlar os instintos básicos da patuleia. Eram leis. E é preciso lembrar também que ninguém colocou a mentira entre os pecados veniais; talvez, seja por isso que o mundo minta tanto, hoje em dia.\n\nE tudo nasceu na forma mais poética possível, com os mitos — e não vamos falar de presidentes aqui — às lendas, narrativas fantásticas que serviam para educar ou entreter. Entre tantas notícias falsas, há muitas lendas que, inclusive, explicam por que fazemos tanta festa para o ano que começa.\n\nOs japoneses, por exemplo, contam que um velhinho, na véspera do ano-novo, não conseguiu vender os chapéus que fabricava e colocou-os na cabeça de seis estátuas de pedra; chegou em casa coberto de neve e sem um tostão. No dia seguinte, recebeu comida farta e dinheiro das próprias estátuas, para mostrar que a bondade é sempre reconhecida e recompensada.\n\nOs brasileiros vestem roupas brancas na passagem do ano, mas poucos sabem que esta é uma tradição recente, de pouco mais de 50 anos, e que veio do candomblé, mais precisamente da cultura yorubá, com os irúnmolés’s funfun — as divindades do branco. E atenção: para eles, o regente de 2019 é Ogum, o guerreiro, orixá associado às forças armadas, ao mesmo tempo impiedoso, impaciente e amável. Ogunhê!\n\nMas na minha profunda ignorância eu não conhecia a lenda da Noite de São Silvestre, que marca a passagem do ano. E assim foi-me contada pelo Doutor João, culto advogado, entre suaves goles de vinho — um Quinta do Crasto Douro (sorry, periferia, diria o Ibrahim Sued).\n\nDisse-me ele: ao ver a Virgem Maria desolada contemplando o Oceano Atlântico, São Silvestre se aproximou para consolá-la, quando ela disse que estava com saudades da Atlântida, o reino submerso por Deus, em resposta aos desafios e à soberba de seu soberano e dos pecados de seu povo.\n\nAs lágrimas da Virgem Maria — transformadas em pérolas — caíram no oceano; e uma delas deu origem à Ilha da Madeira — chamada Pérola do Atlântico, na modesta visão dos locais — ao mesmo tempo em que surgiram misteriosas luzes no céu, que se repetiriam por anos a fio; e é por isso que festejamos a chegada do ano-novo com fogos de artifício.\n\nAliás, agora inventaram fogo de artifício sem barulho para não incomodar os cachorros. A próxima jogada politicamente correta será lançar fogos sem luz para não perturbar as corujas buraqueiras. E isso está longe de ser lenda: é só um mundo mais chato.","fonte":"Paulo Pestana, Divirta-se Mais (Correio Braziliense), crônica (adaptada)."};
   const REAIS = [
     { ficha: 'adm-principios', origem: O(12), tipo: 'direta',
       enunciado: 'As regras aplicadas ao setor privado nem sempre valem para o setor público. Entre os princípios que diferenciam essa relação, é correto destacar',
@@ -201,6 +202,87 @@
         ['Transferência a grupo de interesse conforme acordo entre as partes.', 'Não descreve outorga nem delegação.'],
         ['Transferência por simplificação do serviço, que depende dos resultados.', 'Não é critério jurídico da outorga.'],
       ], trecho: 'Descentralização por outorga (por serviços): a lei cria entidade e lhe transfere a titularidade e a execução do serviço, por prazo indeterminado. Por delegação (por colaboração): contrato ou ato transfere só a execução, por prazo determinado.', fonte: 'Direito administrativo: outorga e delegação' },
+    { ficha: 'por-interpretacao', origem: O(1), tipo: 'texto', texto: T1,
+      enunciado: 'De acordo com as ideias do texto, é correto afirmar que',
+      alts: [
+        ['a mentira pode ser considerada instrumento para ensinamentos.', 'Mitos e lendas "serviam para educar ou entreter".'],
+        ['a mentira é, desde a antiguidade, considerada um pecado irreparável.', 'O autor nota que ela ficou fora dos mandamentos e dos pecados capitais.'],
+        ['a mentira é sempre fruto da inocência humana.', 'Há mentiras "cabeludas" e outras inocentes; podem vir da criatividade ou do aperto.'],
+        ['mentir faz parte da natureza humana como proteção e ocorre, na maioria das vezes, para se safar de situações corriqueiras.', 'O texto cita o "aperto" só como uma das origens, sem falar em natureza humana ou maioria.'],
+        ['os mitos históricos compõem a origem da mentira, que é necessária para que o mundo viva em harmonia.', 'O texto não diz que a mentira garante harmonia.'],
+      ], fonte: 'Interpretação de crônica' },
+    { ficha: 'por-interpretacao', origem: O(2), tipo: 'texto', texto: T1,
+      enunciado: 'Em relação às ideias apresentadas pelo autor, é possível interpretar que',
+      alts: [
+        ['as pessoas costumam mentir, uma vez que a mentira não é considerada um pecado que leva à condenação eterna.', '"Ninguém colocou a mentira entre os pecados veniais; talvez seja por isso que o mundo minta tanto".'],
+        ['os brasileiros só passaram a comemorar a chegada do ano novo há 50 anos.', 'O que tem pouco mais de 50 anos é o costume de vestir branco.'],
+        ['o costume de usar branco no réveillon vem do candomblé, a religião mais seguida no país.', 'O texto diz que vem do candomblé, mas não que é a religião mais seguida.'],
+        ['os fogos, na passagem de ano, representam as lágrimas da Virgem Maria.', 'As lágrimas viraram pérolas; os fogos lembram as luzes misteriosas no céu.'],
+        ['a mentira era um fator de coerção para controlar comportamentos revoltosos nos primórdios.', 'Quem controlava os instintos da patuleia eram os pecados capitais.'],
+      ], fonte: 'Interpretação: inferência' },
+    { ficha: 'por-formacao', origem: O(3), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa em que todas as palavras, retiradas do texto, têm o mesmo processo de formação.',
+      alts: [
+        ['Amável, politicamente, bondade.', 'Todas por sufixação: amar + "-vel", política + "-mente", bom + "-dade".'],
+        ['Misteriosas, velhinho, recompensada.', '"Recompensada" tem prefixo (re-), as outras só sufixo.'],
+        ['Recompensada, reconhecida, submerso.', '"Submerso" tem o prefixo "sub-" sem sufixo derivacional.'],
+        ['Repetiriam, politicamente, impiedoso.', '"Repetiriam" é só flexão verbal; "impiedoso" tem prefixo e sufixo.'],
+        ['Conhecia, resposta, festa.', '"Conhecia" é flexão, "resposta" é derivação regressiva e "festa" é primitiva.'],
+      ], fonte: 'Formação de palavras: sufixação' },
+    { ficha: 'por-que-se', origem: O(4), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa correta em relação à palavra "que".',
+      alts: [
+        ['Em "[...] às lendas, narrativas fantásticas que serviam para educar ou entreter.", o "que" é pronome relativo.', 'Retoma "narrativas fantásticas" (as quais serviam).'],
+        ['Em "Tem muita gente que implica com mentira [...]", o "que" é conjunção subordinativa adverbial que retoma "gente".', 'Quem retoma termo é pronome relativo; conjunção não retoma.'],
+        ['Em "[...] estaria na lista das pedras que Moisés recebeu [...]", o "que" é conjunção coordenativa explicativa.', 'É pronome relativo: retoma "pedras".'],
+        ['Em "[...] quando ela disse que estava com saudades da Atlântida [...]", o "que" é pronome relativo e completa "disse".', 'É conjunção integrante: introduz o que ela disse.'],
+        ['Em "[...] é por isso que festejamos a chegada do ano-novo [...]", o "que" é conjunção subordinativa explicativa.', '"É... que" é expressão de realce; pode sair sem prejuízo: "por isso festejamos".'],
+      ], fonte: 'Funções do "que": relativo, integrante, expletivo' },
+    { ficha: 'por-tipologia', origem: O(5), tipo: 'incorreta', texto: T1,
+      enunciado: 'O texto é considerado uma crônica por diversos fatores, EXCETO por',
+      alts: [
+        ['não utilizar a 1ª pessoa do discurso em todo o texto.', 'Falso: o cronista fala em 1ª pessoa ("eu não conhecia", "Disse-me ele").'],
+        ['apresentar vocabulário variado e expressivo, de acordo com a intenção do autor.', 'Verdadeiro: patuleia, veniais, soberba, expressões coloquiais.'],
+        ['abordar aspectos da vida social e cotidiana.', 'Verdadeiro: réveillon, costumes, fogos.'],
+        ['apresentar marcas de subjetividade, com discursos em 1ª e 3ª pessoas.', 'Verdadeiro: opinião do cronista e histórias contadas.'],
+        ['apresentar intertextualidades.', 'Verdadeiro: Moisés, lendas, Ibrahim Sued.'],
+      ], fonte: 'Gêneros textuais: crônica' },
+    { ficha: 'por-sinonimos', origem: O(6), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa em que as palavras, no sentido que têm no texto, estabelecem relação de sinonímia.',
+      alts: [
+        ['Soberba – ufania.', 'As duas significam orgulho excessivo, arrogância.'],
+        ['Modesta – imparcial.', 'Modesta é sem vaidade; imparcial é neutro.'],
+        ['Patuleia – burguesia.', 'Patuleia é o povo simples: quase o oposto de burguesia.'],
+        ['Veniais – imperdoáveis.', 'Venial é perdoável: antônimos.'],
+        ['Virtudes – escolhas.', 'Não são sinônimos.'],
+      ], fonte: 'Sinonímia: vocabulário em contexto' },
+    { ficha: 'por-sintaxe', origem: O(8), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa que apresenta uma oração com sujeito oculto.',
+      alts: [
+        ['"[...] chegou em casa coberto de neve e sem um tostão."', 'O sujeito (ele, o velhinho) não aparece, mas se identifica pela frase anterior.'],
+        ['"Os brasileiros vestem roupas brancas na passagem do ano [...]"', 'Sujeito simples: "Os brasileiros".'],
+        ['"Aliás, agora inventaram fogo de artifício sem barulho [...]"', 'Verbo na 3ª do plural sem referente: sujeito indeterminado.'],
+        ['"E isso está longe de ser lenda [...]"', 'Sujeito simples: "isso".'],
+        ['"E tudo nasceu na forma mais poética possível [...]"', 'Sujeito simples: "tudo".'],
+      ], fonte: 'Tipos de sujeito: oculto, simples, indeterminado' },
+    { ficha: 'por-pontuacao', origem: O(9), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa em que as vírgulas estão demarcando um aposto.',
+      alts: [
+        ['"[...] estava com saudades da Atlântida, o reino submerso por Deus, em resposta aos desafios [...]"', '"O reino submerso por Deus" explica quem é Atlântida: aposto.'],
+        ['"[...] talvez, seja por isso que o mundo minta tanto, hoje em dia."', 'As vírgulas isolam advérbio e adjunto adverbial.'],
+        ['"Os japoneses, por exemplo, contam que um velhinho, na véspera do ano-novo, não conseguiu vender os chapéus [...]"', 'Isolam expressão explicativa e adjunto adverbial de tempo.'],
+        ['"[...] algumas cabeludas, outras mais inocentes, sempre invenções da mente [...]"', 'Separam elementos de uma enumeração.'],
+        ['"[...] esta é uma tradição recente, de pouco mais de 50 anos, e que veio do candomblé [...]"', 'Isolam um adjunto adnominal intercalado, não um aposto.'],
+      ], fonte: 'Pontuação: vírgula de aposto explicativo' },
+    { ficha: 'por-interpretacao', origem: O(10), tipo: 'texto', texto: T1,
+      enunciado: 'Sobre os sentidos e os aspectos linguísticos do texto, é correto afirmar que',
+      alts: [
+        ['em "E tudo nasceu na forma mais poética possível, com os mitos — e não vamos falar de presidentes aqui — às lendas [...]", os travessões demarcam uma oração com locução verbal e objeto indireto.', 'A oração intercalada tem a locução "vamos falar" e o complemento "de presidentes".'],
+        ['há uma crítica explícita do autor à ingenuidade do povo, que acredita em mentiras como se fossem verdades.', 'O autor não critica o povo; trata as lendas com simpatia.'],
+        ['o tom de ironia não pode ser percebido na crônica.', 'Há ironia: "sorry, periferia", "fogos sem luz para as corujas".'],
+        ['o "E" no início de várias frases tem só função gramatical, sem efeito discursivo ou estilístico.', 'O "E" inicial dá ritmo de conversa e encadeia a narração: efeito de estilo.'],
+        ['não há referências, nem implícitas, ao momento político do Brasil.', 'Há alusões: "não vamos falar de presidentes", "notícias falsas".'],
+      ], fonte: 'Interpretação: ironia, intertextualidade e travessão' },
   ];
   if (typeof module !== 'undefined') module.exports = REAIS;
   else raiz.REAIS = (raiz.REAIS || []).concat(REAIS);
