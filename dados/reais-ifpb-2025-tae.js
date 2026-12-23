@@ -1,0 +1,108 @@
+// Questões reais: Instituto AOCP 2025, IF-PB, Técnico em Assuntos Educacionais (gabarito definitivo).
+// Só a Legislação e uma de LDB: o resto é pedagogia ou informática, fora do nosso edital. A primeira alternativa é a certa.
+(function (raiz) {
+  const O = (n) => `AOCP 2025 · IF-PB · Técnico em Assuntos Educacionais · questão ${n}`;
+  const REAIS = [
+    { ficha: 'leg-cf-educacao', origem: O(21), tipo: 'direta',
+      enunciado: 'Sobre o direito à educação na Constituição, assinale a alternativa correta.',
+      alts: [
+        ['O acesso ao ensino obrigatório e gratuito é direito público subjetivo, exigível judicialmente; o não oferecimento ou a oferta irregular importa responsabilidade da autoridade competente.', 'Art. 208, §§ 1º e 2º.'],
+        ['O acesso ao ensino obrigatório é interesse geral, promovido conforme o orçamento, sem gerar direito subjetivo.', 'A Constituição diz o contrário: é direito público subjetivo.'],
+        ['O não oferecimento por limitação financeira não responsabiliza a autoridade.', 'O § 2º prevê a responsabilidade.'],
+        ['O direito vale só para crianças em idade regular, não para jovens e adultos.', 'Inclui quem não teve acesso na idade própria (art. 208, I).'],
+        ['A responsabilidade da autoridade é só administrativa, nunca civil ou penal.', 'A Constituição não faz essa limitação.'],
+      ], fonte: 'CF, art. 208' },
+    { ficha: 'leg-cf-educacao', origem: O(22), tipo: 'direta',
+      enunciado: 'Sobre a autonomia universitária na Constituição, assinale a alternativa correta.',
+      alts: [
+        ['Compreende as dimensões didático-científica, administrativa e de gestão financeira e patrimonial, com indissociabilidade entre ensino, pesquisa e extensão.', 'Art. 207, caput.'],
+        ['Abrange as dimensões didático-científica, administrativa e pedagógica, com normas próprias com força de lei.', 'A terceira dimensão é financeira e patrimonial, e não há força de lei.'],
+        ['A indissociabilidade entre ensino, pesquisa e extensão vale só para universidades públicas.', 'O art. 207 não faz essa distinção.'],
+        ['A autonomia é didática, mas a gestão financeira e patrimonial fica sujeita ao Executivo.', 'A gestão financeira e patrimonial também é autônoma.'],
+        ['O art. 207 não alcança instituições de pesquisa científica e tecnológica.', 'O § 2º estende a autonomia a elas.'],
+      ], fonte: 'CF, art. 207' },
+    { ficha: 'leg-8112-posse', origem: O(23), tipo: 'assertivas',
+      enunciado: 'Maria tomou posse como professora federal e está em estágio probatório. Pela Lei nº 8.112/1990, analise:\nI. Durante o estágio, poderá exercer cargos em comissão ou funções de direção, chefia ou assessoramento no órgão de lotação.\nII. Quatro meses antes do fim do estágio, seu desempenho será submetido a avaliação homologada pela autoridade competente.\nIII. Serão avaliados assiduidade, disciplina, capacidade de iniciativa, produtividade e responsabilidade.\nIV. O estágio não fica suspenso durante licença por motivo de doença em pessoa da família.\nEstão corretas:',
+      alts: [
+        ['Apenas I, II e III.', 'A IV erra: essa licença suspende o estágio (art. 20, § 5º).'],
+        ['Apenas I e II.', 'A III também está certa: são os fatores do art. 20.'],
+        ['Apenas II, III e IV.', 'A I está certa (art. 20, § 3º) e a IV errada.'],
+        ['Apenas III e IV.', 'Deixa de fora I e II, que estão certas.'],
+        ['I, II, III e IV.', 'A IV contraria o § 5º do art. 20.'],
+      ], fonte: 'Lei 8.112, art. 20' },
+    { ficha: 'leg-8112-deveres', origem: O(24), tipo: 'direta',
+      enunciado: 'Sobre a contagem de tempo de serviço na Lei nº 8.112/1990, é correto afirmar que',
+      alts: [
+        ['será contado em dobro o tempo de serviço prestado às Forças Armadas em operações de guerra.', 'Art. 103, § 1º.'],
+        ['não é efetivo exercício o afastamento para exercer cargo ou função de governo ou administração.', 'É efetivo exercício (art. 102).'],
+        ['computa-se o tempo de serviço público federal, inclusive o das Forças Armadas, só em tempo de guerra.', 'O das Forças Armadas conta sempre (art. 100).'],
+        ['a apuração é feita em meses, convertidos em anos.', 'É feita em dias, convertidos em anos de 365 dias (art. 101).'],
+        ['o tempo em atividade privada vinculada à Previdência conta para promoção, aposentadoria e disponibilidade.', 'Conta só para aposentadoria e disponibilidade.'],
+      ], fonte: 'Lei 8.112, arts. 100 a 103' },
+    { ficha: 'leg-etica', origem: O(25), tipo: 'direta',
+      enunciado: 'Pelo Decreto nº 1.171/1994, é dever do servidor:',
+      alts: [
+        ['Ser probo, reto, leal e justo, escolhendo sempre, entre duas opções, a melhor e mais vantajosa para o bem comum.', 'Dever da seção II, XIV, c.'],
+        ['Eximir-se de prestar contas para resguardar a autonomia de suas decisões.', 'Prestar contas é dever.'],
+        ['Tratar os usuários de forma distante, evitando cortesia.', 'Cortesia e boa vontade são deveres.'],
+        ['Buscar interesses particulares quando não houver prejuízo imediato ao erário.', 'É vedado usar o cargo para interesse particular.'],
+        ['Negar-se a cumprir ordens que contrariem seus interesses pessoais.', 'Interesse pessoal não justifica descumprir ordens legais.'],
+      ], fonte: 'Decreto 1.171: deveres' },
+    { ficha: 'leg-ldb', origem: O(26), tipo: 'direta',
+      enunciado: 'Pela LDB, quanto às incumbências dos docentes, assinale a alternativa correta.',
+      alts: [
+        ['Cabe aos docentes zelar pela aprendizagem, participar da proposta pedagógica, estabelecer recuperação para os de menor rendimento e ministrar os dias letivos e horas-aula.', 'Art. 13.'],
+        ['Cabe a eles só ministrar conteúdos e elaborar avaliações, sem planejamento nem articulação com a comunidade.', 'O art. 13 inclui planejamento e articulação com as famílias.'],
+        ['Elaboram o plano de trabalho podendo divergir da proposta pedagógica da escola.', 'O plano segue a proposta pedagógica.'],
+        ['Suas funções se restringem à sala de aula, sem planejamento ou formação.', 'Participam do planejamento e do desenvolvimento profissional.'],
+        ['A participação no planejamento e na avaliação é facultativa.', 'É incumbência, não faculdade.'],
+      ], fonte: 'LDB, art. 13' },
+    { ficha: 'leg-lgpd', origem: O(27), tipo: 'direta',
+      enunciado: 'Sobre os direitos do titular de dados na LGPD, assinale a alternativa correta.',
+      alts: [
+        ['O titular pode requerer ao controlador, a qualquer momento, a confirmação do tratamento, o acesso aos dados e a correção de dados incompletos, inexatos ou desatualizados.', 'Art. 18, I a III.'],
+        ['O titular pode pedir a eliminação, mas não tem acesso direto aos dados tratados.', 'O acesso é direito expresso.'],
+        ['O controlador só informa sobre o tratamento por ordem judicial.', 'Deve informar a pedido do titular.'],
+        ['O único direito do titular é revogar o consentimento.', 'Há também portabilidade, bloqueio, eliminação e outros.'],
+        ['O titular só obtém informações depois de decisão da ANPD.', 'Pede diretamente ao controlador.'],
+      ], fonte: 'LGPD, art. 18' },
+    { ficha: 'leg-lai', origem: O(28), tipo: 'direta',
+      enunciado: 'Pelas definições da LAI (Lei nº 12.527/2011) e do Decreto nº 7.724/2012, assinale a alternativa correta.',
+      alts: [
+        ['Documento é toda unidade de registro de informações, qualquer que seja o suporte ou formato.', 'Art. 4º, II, da LAI.'],
+        ['Informação sigilosa é a de interesse geral, disponível a qualquer cidadão.', 'Sigilosa é a submetida temporariamente a restrição.'],
+        ['Dados processados são informações em formato físico, sem tratamento eletrônico.', 'Processados são os já tratados.'],
+        ['Informação pessoal é a de interesse coletivo, sem relação com pessoa identificada.', 'É a relacionada à pessoa natural identificada ou identificável.'],
+        ['Autenticidade é a garantia de acesso irrestrito.', 'É a qualidade da informação produzida ou recebida por quem se diz.'],
+      ], fonte: 'LAI, art. 4º' },
+    { ficha: 'leg-14133-gerais', origem: O(29), tipo: 'direta',
+      enunciado: 'Sobre margem de preferência na Lei nº 14.133/2021, assinale a alternativa correta.',
+      alts: [
+        ['O Executivo federal pode, em decisão fundamentada, fixar margem de até 10% para bens manufaturados e serviços nacionais que atendam a normas técnicas brasileiras.', 'Art. 26, I, e § 1º.'],
+        ['A margem pode beneficiar bens importados de qualidade superior.', 'A margem favorece o nacional.'],
+        ['A margem é obrigatória em toda licitação.', 'É faculdade ("poderá").'],
+        ['É vedado estender a margem a bens do Mercosul.', 'A lei permite a extensão (art. 26, § 1º, II).'],
+        ['A margem vale só para bens manufaturados, nunca para serviços ou recicláveis.', 'Inclui serviços nacionais e bens recicláveis ou biodegradáveis.'],
+      ], fonte: 'Lei 14.133, art. 26' },
+    { ficha: 'leg-lai', origem: O(30), tipo: 'incorreta',
+      enunciado: 'Sobre a LAI (Lei nº 12.527/2011), assinale a alternativa INCORRETA.',
+      alts: [
+        ['A LAI permite restringir informações sobre direitos fundamentais se o órgão entender o sigilo conveniente.', 'Errada: não pode ser negado acesso à informação necessária à tutela de direitos fundamentais (art. 21).'],
+        ['Não poderá ser negado acesso à informação necessária à tutela judicial ou administrativa de direitos fundamentais.', 'Correta: art. 21, caput.'],
+        ['Informações sobre violação de direitos humanos por agentes públicos não podem ter acesso restringido.', 'Correta: art. 21, parágrafo único.'],
+        ['A lei não exclui outras hipóteses legais de sigilo, como segredo de justiça e segredo industrial.', 'Correta: art. 22.'],
+        ['Sem previsão legal de sigilo, as informações são acessíveis, nos limites da lei.', 'Correta: o acesso é a regra.'],
+      ], fonte: 'LAI, arts. 21 e 22' },
+    { ficha: 'leg-ldb', origem: O(42), tipo: 'direta',
+      enunciado: 'Considerando a LDB, assinale a alternativa correta.',
+      alts: [
+        ['A educação básica garante formação comum indispensável à cidadania e meios para progredir nos estudos, abrangendo educação infantil, ensino fundamental e médio.', 'Arts. 21 e 22.'],
+        ['A oferta da educação básica é exclusiva do Estado; a iniciativa privada só complementa, com autorização federal.', 'O ensino é livre à iniciativa privada, atendidas as condições do art. 7º.'],
+        ['A educação superior integra a educação básica como etapa obrigatória.', 'São dois níveis distintos (art. 21).'],
+        ['A LDB atual suprimiu a obrigatoriedade da inclusão.', 'A educação especial continua prevista (arts. 58 a 60).'],
+        ['A LDB restringe tecnologias digitais na educação básica.', 'Não há essa restrição.'],
+      ], fonte: 'LDB, arts. 21 e 22' },
+  ];
+  if (typeof module !== 'undefined') module.exports = REAIS;
+  else raiz.REAIS = (raiz.REAIS || []).concat(REAIS);
+})(this);
