@@ -1,0 +1,108 @@
+// Questões reais: Instituto AOCP 2019, UFFS, Administrador (gabarito definitivo).
+// Formato em js/juntar.js. A primeira alternativa é a certa; o jogo embaralha.
+(function (raiz) {
+  const O = (n, extra = '') => `AOCP 2019 · UFFS · Administrador · questão ${n}${extra}`;
+  const REAIS = [
+    { ficha: 'adm-poderes', origem: O(21), tipo: 'caso',
+      enunciado: 'A relação de superioridade e subordinação entre os órgãos de um mesmo ente pode ser modificada temporariamente e, em caráter excepcional, por motivos relevantes devidamente justificados, com o deslocamento da competência atribuída a órgão hierarquicamente inferior para órgão hierarquicamente superior. Essa modificação de competência é a',
+      alts: [
+        ['avocação.', 'Avocar é o superior chamar para si a competência do inferior, de forma excepcional e temporária (Lei 9.784, art. 15).'],
+        ['delegação.', 'Na delegação a competência vai para outro órgão, normalmente o inferior; é o movimento inverso.'],
+        ['mitigação.', 'Não é instituto de transferência de competência.'],
+        ['subordinação.', 'Subordinação é a própria relação hierárquica, não a mudança de competência.'],
+        ['verticalização.', 'Não é termo técnico do direito administrativo.'],
+      ], trecho: 'Art. 15. Será permitida, em caráter excepcional e por motivos relevantes devidamente justificados, a avocação temporária de competência atribuída a órgão hierarquicamente inferior.', fonte: 'Lei 9.784/1999, arts. 11 a 15' },
+    { ficha: 'adm-atos', origem: O(22), tipo: 'caso',
+      enunciado: 'O Município "X" tem recursos para só uma de duas obras necessárias, uma escola ou um hospital. O administrador, por juízo de conveniência e oportunidade, decidiu construir a escola, observando sem qualquer infração todas as disposições legais. Quanto ao controle desse ato, é correto afirmar que',
+      alts: [
+        ['não está sujeito a controle do Judiciário quanto ao mérito, pois observou a lei e os princípios e a decisão é discricionária, cabendo reanálise de conveniência só à própria Administração.', 'O Judiciário controla a legalidade, não o mérito (conveniência e oportunidade) de ato discricionário legal.'],
+        ['está sujeito apenas a controle do Judiciário, por flagrante ilegalidade, cabendo anulação.', 'O enunciado diz que não houve ilegalidade alguma.'],
+        ['está sujeito apenas a controle da Administração, que deve anulá-lo por ofensa à supremacia do interesse público.', 'Não há vício a anular; escolher a escola foi decisão legítima.'],
+        ['não está sujeito ao Judiciário, pois anular atos compete exclusivamente à Administração.', 'O Judiciário também anula atos ilegais (Súmula 473 do STF e CF, art. 5º, XXXV).'],
+        ['está sujeito apenas ao Judiciário, a quem compete revogar o ato.', 'Revogar, por conveniência, é só da Administração; o Judiciário anula, por ilegalidade.'],
+      ], trecho: 'Súmula 473 do STF: a administração pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais, ou revogá-los, por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos, e ressalvada, em todos os casos, a apreciação judicial.', fonte: 'Direito administrativo: controle do ato discricionário' },
+    { ficha: 'leg-9784', origem: O(24), tipo: 'direta',
+      enunciado: 'Nos processos administrativos vigora o princípio da verdade real, ou verdade material. Em relação a esse princípio, assinale a alternativa correta.',
+      alts: [
+        ['A Administração deve decidir com base nos fatos reais, sem se satisfazer com a versão dos sujeitos, buscando todos os dados e documentos sobre a matéria, sem se limitar ao que foi trazido pelas partes.', 'A Administração pode produzir provas de ofício (Lei 9.784, arts. 29 e 2º, XII).'],
+        ['A Administração deve decidir sem ofender a verdade formal, ficando presa às provas já juntadas aos autos.', 'Ficar presa ao que está nos autos é a verdade formal, típica do processo civil.'],
+        ['A Administração só pode usar documentos sobre os quais houve contraditório, ficando a decisão presa ao que as partes trouxeram.', 'O contraditório é garantido, mas a Administração pode buscar outras provas.'],
+        ['A Administração deve decidir só com o que foi trazido ao processo, e a busca da verdade real é mitigada pela supremacia do interesse público.', 'O interesse público reforça, não mitiga, a busca da verdade real.'],
+        ['Pela legalidade, a Administração só pode usar os documentos constantes do processo, vedada a busca por outras provas.', 'A lei permite a instrução de ofício.'],
+      ], trecho: 'Art. 29. As atividades de instrução destinadas a averiguar e comprovar os dados necessários à tomada de decisão realizam-se de ofício ou mediante impulsão do órgão responsável pelo processo, sem prejuízo do direito dos interessados de propor atuações probatórias.', fonte: 'Lei 9.784/1999, arts. 2º e 29' },
+    { ficha: 'leg-cf37', origem: O(27), tipo: 'direta',
+      enunciado: 'Pela Constituição, a fixação dos padrões de vencimento e dos demais componentes do sistema remuneratório dos servidores observará, entre outros aspectos,',
+      alts: [
+        ['as peculiaridades dos cargos.', 'Está no art. 39, § 1º, III, ao lado da natureza e complexidade do cargo e dos requisitos de investidura.'],
+        ['a formação acadêmica e a experiência do servidor.', 'A Constituição fala nos requisitos para investidura no cargo, não no currículo pessoal.'],
+        ['as necessidades de sobrevivência do servidor.', 'Não é critério do art. 39.'],
+        ['a dimensão da unidade familiar do servidor.', 'O tamanho da família não define o vencimento.'],
+        ['as articulações corporativas dos servidores.', 'Não é critério constitucional.'],
+      ], trecho: 'Art. 39, § 1º A fixação dos padrões de vencimento e dos demais componentes do sistema remuneratório observará: I - a natureza, o grau de responsabilidade e a complexidade dos cargos componentes de cada carreira; II - os requisitos para a investidura; III - as peculiaridades dos cargos.', fonte: 'CF/88, art. 39, § 1º' },
+    { ficha: 'leg-cf41', origem: O(28), tipo: 'direta',
+      enunciado: 'O que é assegurado aos servidores titulares de cargos efetivos da União, dos Estados, do DF e dos Municípios, incluídas autarquias e fundações, mediante contribuição do ente, dos servidores ativos, aposentados e pensionistas?',
+      alts: [
+        ['Regime de previdência de caráter contributivo e solidário.', 'É o regime próprio do art. 40, com a redação da EC 103/2019.'],
+        ['Regime de previdência privada contratado pelo servidor.', 'Previdência complementar existe, mas o que a Constituição assegura é o regime próprio.'],
+        ['Regime de previdência igual ao dos trabalhadores privados.', 'O regime próprio é distinto do regime geral do INSS.'],
+        ['Regime de previdência de caráter distributivo e temporário.', 'A Constituição diz contributivo e solidário.'],
+        ['Regime de previdência de caráter retributivo e acessório.', 'Não são os termos do art. 40.'],
+      ], trecho: 'Art. 40. O regime próprio de previdência social dos servidores titulares de cargos efetivos terá caráter contributivo e solidário, mediante contribuição do respectivo ente federativo, de servidores ativos, de aposentados e de pensionistas.', fonte: 'CF/88, art. 40 (EC 103/2019)' },
+    { ficha: 'ges-pessoas', origem: O(31), tipo: 'direta',
+      enunciado: 'Na gestão pública de pessoas, o sucesso das organizações depende do conhecimento, das habilidades e das atitudes das pessoas. Essas características, trabalhadas nas organizações, são denominadas',
+      alts: [
+        ['competências.', 'Competência = conhecimentos, habilidades e atitudes (CHA).'],
+        ['estratégias.', 'Estratégia é o caminho da organização, não o CHA das pessoas.'],
+        ['desempenhos.', 'Desempenho é o resultado da aplicação das competências.'],
+        ['informações.', 'Informação é insumo, não o conjunto CHA.'],
+        ['avaliações.', 'Avaliação é o instrumento que mede competências e desempenho.'],
+      ], trecho: 'Competência: conjunto de conhecimentos, habilidades e atitudes necessários ao desempenho das funções, visando ao alcance dos objetivos da instituição.', fonte: 'Gestão por competências (PNDP)' },
+    { ficha: 'ges-projetos', origem: O(36), tipo: 'direta',
+      enunciado: 'Na gestão de projetos, a Work Breakdown Structure (WBS ou EAP) é uma ferramenta que',
+      alts: [
+        ['decompõe e analisa as partes de um projeto.', 'A EAP quebra o escopo em entregas e pacotes de trabalho menores.'],
+        ['propõe e aprova a autorização para realização do projeto.', 'Quem autoriza o projeto é o termo de abertura (project charter).'],
+        ['contempla todos os processos do gerenciamento de um projeto.', 'Quem reúne os processos é o plano de gerenciamento.'],
+        ['identifica as partes interessadas e define a estratégia do projeto.', 'Isso é o registro das partes interessadas.'],
+        ['considera todos os envolvidos, principalmente os clientes.', 'A EAP trata do escopo, não dos envolvidos.'],
+      ], trecho: 'EAP (estrutura analítica do projeto): decomposição hierárquica do escopo total do trabalho em entregas e pacotes de trabalho.', fonte: 'PMBOK: gerenciamento do escopo' },
+    { ficha: 'ges-bsc', origem: O(39), tipo: 'direta',
+      enunciado: 'Qual instrumento de gestão do desempenho organizacional traduz a estratégia segundo as perspectivas financeira, dos clientes, dos processos internos e do aprendizado e crescimento?',
+      alts: [
+        ['Balanced Scorecard.', 'Kaplan e Norton: quatro perspectivas ligadas por relações de causa e efeito.'],
+        ['Project Charter.', 'É o termo de abertura de um projeto.'],
+        ['Business coaching.', 'É acompanhamento de desenvolvimento de gestores.'],
+        ['Training laboratories.', 'São laboratórios de treinamento em grupo (T-groups).'],
+        ['Managerial overview.', 'Não é um instrumento consagrado.'],
+      ], trecho: 'Balanced Scorecard: traduz a missão e a estratégia em objetivos e indicadores de quatro perspectivas: financeira, clientes, processos internos e aprendizado e crescimento.', fonte: 'Kaplan e Norton, Balanced Scorecard' },
+    { ficha: 'ges-swot', origem: O(41), tipo: 'direta',
+      enunciado: 'Planejamento estratégico é o processo de definir objetivos e formas de realizá-los. Assinale características do planejamento estratégico.',
+      alts: [
+        ['Objetivos para toda a organização e sua relação pretendida com o ambiente, sob responsabilidade da alta administração.', 'O estratégico é global, de longo prazo e da cúpula.'],
+        ['Objetivos para cada departamento, sob responsabilidade dos níveis intermediários.', 'Isso é o planejamento tático.'],
+        ['Objetivos para as unidades operacionais, sob responsabilidade dos acionistas preferenciais.', 'Unidades operacionais são do nível operacional, e acionistas não planejam.'],
+        ['Objetivos para cada área de direção, sob responsabilidade dos gerentes de linha.', 'Gerente de linha atua no tático e no operacional.'],
+        ['Objetivos intercalados entre unidades produtivas, sob responsabilidade das chefias com os funcionários.', 'Não descreve o nível estratégico.'],
+      ], trecho: 'Planejamento estratégico: abrange a organização como um todo, de longo prazo, conduzido pela alta administração. Tático: departamental, médio prazo, gerência intermediária. Operacional: tarefas, curto prazo, supervisão.', fonte: 'Níveis de planejamento' },
+    { ficha: 'ges-swot', origem: O(43), tipo: 'direta',
+      enunciado: 'O que os planos operacionais especificam para a realização de qualquer objetivo?',
+      alts: [
+        ['Atividades e recursos.', 'O plano operacional detalha o que fazer, com quais recursos e em que prazo.'],
+        ['Mercados, produtos e serviços.', 'É conteúdo do planejamento estratégico.'],
+        ['Remunerações e benefícios.', 'É tema de gestão de pessoas.'],
+        ['Decisões presentes e futuras.', 'Genérico demais; vale para qualquer planejamento.'],
+        ['Coordenação e controle.', 'São outras funções administrativas.'],
+      ], trecho: 'Planos operacionais: especificam atividades, recursos, responsáveis e prazos para executar os objetivos (procedimentos, orçamentos, programas, regulamentos).', fonte: 'Níveis de planejamento' },
+    { ficha: 'ges-funcoes', origem: O(50), tipo: 'direta',
+      enunciado: 'Qual função da administração dá vida, movimenta, faz funcionar e mantém a existência da empresa?',
+      alts: [
+        ['Dirigir.', 'A direção aciona as pessoas e põe a estrutura em movimento.'],
+        ['Controlar.', 'Controlar é comparar o realizado com o planejado.'],
+        ['Organizar.', 'Organizar monta a estrutura, mas não a põe em movimento.'],
+        ['Planejar.', 'Planejar define objetivos e meios.'],
+        ['Pessoas.', 'Pessoas são o recurso, não uma função administrativa.'],
+      ], trecho: 'Direção: função que aciona e dinamiza a organização, orientando e liderando as pessoas para os objetivos.', fonte: 'Processo administrativo: funções do administrador' },
+  ];
+  if (typeof module !== 'undefined') module.exports = REAIS;
+  else raiz.REAIS = (raiz.REAIS || []).concat(REAIS);
+})(this);

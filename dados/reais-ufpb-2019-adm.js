@@ -3,6 +3,42 @@
 (function (raiz) {
   const O = (n, extra = '') => `AOCP 2019 · UFPB · Administrador · questão ${n}${extra}`;
   const REAIS = [
+    { ficha: 'adm-principios', origem: O(12), tipo: 'direta',
+      enunciado: 'As regras aplicadas ao setor privado nem sempre valem para o setor público. Entre os princípios que diferenciam essa relação, é correto destacar',
+      alts: [
+        ['o princípio da legalidade no setor público.', 'O administrador público só pode fazer o que a lei autoriza; o particular pode fazer tudo o que a lei não proíbe.'],
+        ['o princípio da legalidade aplicado ao setor privado.', 'No privado vale a autonomia da vontade: o que não é proibido é permitido.'],
+        ['o princípio da autonomia da vontade ligado ao setor público.', 'Autonomia da vontade é do particular; o público está preso à lei.'],
+        ['o princípio da não intervenção estatal na economia.', 'A Constituição admite intervenção do Estado na economia.'],
+        ['o princípio da supremacia dos atos privados sobre os públicos.', 'É o contrário: supremacia do interesse público.'],
+      ], trecho: 'Na Administração Pública só é permitido fazer o que a lei autoriza; na administração particular é lícito fazer tudo que a lei não proíbe (Hely Lopes Meirelles).', fonte: 'CF/88, arts. 5º, II, e 37, caput' },
+    { ficha: 'leg-cf37', origem: O(14), tipo: 'direta',
+      enunciado: 'Para que haja legitimidade no exercício da autoridade estatal, os atos da administração devem seguir princípios. Entre os princípios da Administração Pública, é correto destacar o princípio da',
+      alts: [
+        ['publicidade.', 'Está no art. 37: legalidade, impessoalidade, moralidade, publicidade e eficiência (LIMPE).'],
+        ['pessoalidade.', 'O princípio é o oposto: impessoalidade.'],
+        ['personalidade.', 'Não é princípio da Administração.'],
+        ['voluntariedade.', 'A Administração age por dever legal, não por vontade.'],
+        ['vulnerabilidade.', 'Vulnerabilidade é princípio do direito do consumidor.'],
+      ], trecho: 'A administração pública direta e indireta obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência.', fonte: 'CF/88, art. 37, caput' },
+    { ficha: 'leg-etica', origem: O(15), tipo: 'direta',
+      enunciado: 'Quanto às regras deontológicas do Código de Ética do Servidor Público Civil do Poder Executivo Federal, assinale a alternativa correta.',
+      alts: [
+        ['A dignidade, o decoro, o zelo, a eficácia e a consciência dos princípios morais são primados maiores que devem nortear o servidor público.', 'É o inciso I.'],
+        ['A moralidade limita-se à distinção entre o bem e o mal, acrescida da ideia de que o fim é sempre o bem do servidor.', 'Não se limita ao bem e ao mal, e o fim é o bem comum (inciso III).'],
+        ['A função pública é exercício voluntário e não deveria integrar a vida financeira do servidor.', 'O Código diz que a função pública integra a vida particular do servidor (inciso VI).'],
+        ['O servidor pode omitir ou falsear fatos se beneficiar a Administração.', 'Não pode omitir nem falsear a verdade, ainda que contrária à Administração (inciso VIII).'],
+        ['O servidor deve atender às ordens respeitando a autonomia da vontade, princípio fundamental da Administração.', 'Autonomia da vontade é do direito privado; a Administração segue a legalidade.'],
+      ], trecho: 'I - A dignidade, o decoro, o zelo, a eficácia e a consciência dos princípios morais são primados maiores que devem nortear o servidor público, seja no exercício do cargo ou função, ou fora dele.', fonte: 'Decreto 1.171/1994, Anexo, incisos I a VIII' },
+    { ficha: 'leg-9784', origem: O(16), tipo: 'direta',
+      enunciado: 'O devido processo legal também orienta os processos administrativos. A esse respeito, é correto afirmar que',
+      alts: [
+        ['em regra é proibida a cobrança de despesas processuais dos administrados, ressalvadas as previstas em lei.', 'É o critério do art. 2º, parágrafo único, XI, da Lei 9.784.'],
+        ['nos processos administrativos podem existir, conforme o caso, tribunais de exceção.', 'A Constituição proíbe juízo ou tribunal de exceção (art. 5º, XXXVII).'],
+        ['o segredo é a regra nos processos, salvo interesse de incapaz ou ordem judicial.', 'A regra é a publicidade; o sigilo é exceção prevista em lei.'],
+        ['o processo não pode ser impulsionado de ofício e depende de inquérito policial.', 'O processo pode começar e andar de ofício, sem inquérito policial.'],
+        ['os processos têm como fim a promoção do agente.', 'O fim é o interesse público.'],
+      ], trecho: 'Art. 2º, parágrafo único. Nos processos administrativos serão observados, entre outros, os critérios de: XI - proibição de cobrança de despesas processuais, ressalvadas as previstas em lei; XII - impulsão, de ofício, do processo administrativo, sem prejuízo da atuação dos interessados.', fonte: 'Lei 9.784/1999, art. 2º' },
     { ficha: 'ges-funcoes', origem: O(27), tipo: 'direta',
       enunciado: 'Na função organização estão as decisões sobre o desenho estrutural mais adequado. Quais são os condicionantes da estrutura organizacional?',
       alts: [

@@ -416,7 +416,7 @@
         el('span', { textContent: `${nomePartida()} · questão ${partida.pos + 1} de ${partida.questoes.length}` }),
         el('span', { textContent: `erros que ainda cabem: ${vidas} · ${partida.pontos || 0} pontos` }), tempo),
       barra(partida.pos / partida.questoes.length),
-      v.origem && el('p', { className: 'fraco', textContent: `Questão real · ${v.origem}` }),
+      el('p', { className: 'fraco', textContent: v.origem ? `Questão real · ${v.origem}` : 'Questão inédita · criada para o jogo, no estilo da AOCP' }),
       el('p', { className: 'enunciado', textContent: v.enunciado }),
       ...alternativas,
       u && correcao(q, v),
@@ -452,7 +452,7 @@
       simples && (u.errou ? simples : abrir('Acertei no chute: explicar', simples)),
       abrir(pedeFalsa ? 'Por que as outras são verdadeiras' : 'Por que as outras não são a resposta', ...outras.map((i) => porque('Letra', i))),
       reler(q, v),
-      abrir('Ver a regra', el('p', { textContent: v.trecho }), el('p', { className: 'fraco', textContent: v.fonte + (v.inedita ? ' · questão inédita' : '') })),
+      abrir('Ver a regra', el('p', { textContent: v.trecho }), el('p', { className: 'fraco', textContent: v.fonte })),
       morta && el('p', { textContent: 'Fim da partida. Você volta à questão 1, com versões novas.' }),
       !u.contestada && botao('Contestar', () => {
         ({ partida, progresso } = Pontos.desfazer(partida, progresso));
