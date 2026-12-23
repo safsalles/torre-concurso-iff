@@ -655,6 +655,7 @@
             cab: ['Papel', 'Faz o quê'],
             linhas: [
               ['Gestor', 'coordena a fiscalização, cuida de prorrogação, alteração, pagamento e sanção'],
+              ['Gestor setorial', 'coordena a gestão quando o serviço ocorre em vários setores, unidades ou órgãos (desde 2026)'],
               ['Fiscal técnico', 'confere quantidade, qualidade, prazo e modo'],
               ['Fiscal administrativo', 'confere habilitação, obrigações trabalhistas e fiscais, prazos e garantias'],
               ['Fiscal setorial', 'acompanha quando o serviço ocorre em vários locais'],
@@ -714,7 +715,7 @@
           id: 'recebimento', titulo: '6. Recebimento', artigos: 'art. 140; Decreto 11.246, art. 25',
           texto: L(
             '**Obras e serviços:** provisório pelo **responsável pelo acompanhamento e fiscalização**; definitivo por **servidor ou comissão designada**. **Compras:** o provisório é sumário, com conferência depois; o definitivo, igual.',
-            'No decreto federal, o provisório cabe aos fiscais, e o definitivo ao **gestor** ou à comissão.',
+            'No decreto federal, o provisório cabe aos fiscais, e o definitivo ao **gestor**, ao **gestor setorial** ou à comissão (art. 25, na redação de 2026).',
             'O objeto em desacordo **pode ser rejeitado** no todo ou em parte. Receber não apaga a responsabilidade pela solidez e segurança. Em **obra**, a empresa responde objetivamente por no mínimo **5 anos** (art. 140, § 6º).'),
           pare: {
             p: 'A obra foi recebida definitivamente e, no ano seguinte, a laje infiltra. A empresa está livre?',
