@@ -3,9 +3,12 @@
   const MODOS = { facil: { erros: 4, seg: 300 }, normal: { erros: 2, seg: 240 }, dificil: { erros: 0, seg: 210 } };
   const vazio = () => ({ vistas: {}, contestadas: [], zeradas: {} });
 
-  const partes = (modalidade) => modalidade.startsWith('completa')
-    ? [['portugues', 15], ['legislacao', 15], ['esp' + modalidade.slice(8), 30]]
-    : [[modalidade, null]];
+  // Prova do professor (423): 10 + 10 + 10 de conhecimentos gerais e 30 específicas.
+  const partes = (modalidade) => modalidade === 'completa423'
+    ? [['portugues', 10], ['legislacao', 10], ['edu', 10], ['esp423', 30]]
+    : modalidade.startsWith('completa')
+      ? [['portugues', 15], ['legislacao', 15], ['esp' + modalidade.slice(8), 30]]
+      : [[modalidade, null]];
 
   const vivas = (versoes, progresso) => versoes.filter((v) => !(progresso?.contestadas || []).includes(v.id));
 

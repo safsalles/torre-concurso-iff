@@ -1,6 +1,6 @@
 (function () {
   const CHAVE = 'jogo-concurso-iff';
-  const NOMES = { portugues: 'Português', legislacao: 'Legislação', esp402: 'Específicas 402', esp305: 'Específicas 305', completa402: 'Prova completa 402', completa305: 'Prova completa 305' };
+  const NOMES = { portugues: 'Português', legislacao: 'Legislação', esp402: 'Específicas 402', esp305: 'Específicas 305', edu: 'Conhecimentos educacionais', esp423: 'Engenharia de Produção', completa402: 'Prova completa 402', completa305: 'Prova completa 305', completa423: 'Prova completa 423' };
   const ROTULOS = { facil: 'Fácil', normal: 'Normal', dificil: 'Difícil' };
   const { MODOS } = Motor;
   const fichas = window.FICHAS || [];
@@ -79,20 +79,25 @@
   };
 
   // ---------- Tela inicial: a torre ----------
-  const PROVA = new Date(2027, 3, 4);
-  const ANDARES = [['portugues', 'Português'], ['legislacao', 'Legislação'], ['esp402', 'Gestão 402'], ['esp305', 'Técnico 305']];
+  const TAE = new Date(2027, 3, 4), PROFESSOR = new Date(2027, 2, 14);
+  const ANDARES = [['portugues', 'Português'], ['legislacao', 'Legislação'], ['esp402', 'Gestão 402'], ['esp305', 'Técnico 305'], ['edu', 'Educacionais'], ['esp423', 'Produção 423']];
   const tempoTxt = (seg) => `${Math.floor(seg / 60)} min${seg % 60 ? ' ' + (seg % 60) + ' s' : ''}`;
   let escolha = null;
   // A prova de cada pessoa: define os andares da torre, as matérias, o mapa e a bíblia.
   const PROVAS = {
-    ambas: { nome: '402 e 305 (as duas)', temas: ['portugues', 'legislacao', 'esp402', 'esp305'], completa: 'completa402' },
-    402: { nome: 'Só a 402 (nível superior)', temas: ['portugues', 'legislacao', 'esp402'], completa: 'completa402' },
-    305: { nome: 'Só a 305 (nível médio)', temas: ['portugues', 'legislacao', 'esp305'], completa: 'completa305' },
+    ambas: { nome: '402 e 305 (as duas)', temas: ['portugues', 'legislacao', 'esp402', 'esp305'], completa: 'completa402', completas: ['completa402', 'completa305'], datas: [TAE] },
+    402: { nome: 'Só a 402 (nível superior)', temas: ['portugues', 'legislacao', 'esp402'], completa: 'completa402', completas: ['completa402'], datas: [TAE] },
+    305: { nome: 'Só a 305 (nível médio)', temas: ['portugues', 'legislacao', 'esp305'], completa: 'completa305', completas: ['completa305'], datas: [TAE] },
+    423: { nome: 'Professor 423 (Eng. de Produção)', temas: ['portugues', 'legislacao', 'edu', 'esp423'], completa: 'completa423', completas: ['completa423'], datas: [PROFESSOR] },
+    todas: { nome: 'Todas: 402, 305 e 423', temas: ['portugues', 'legislacao', 'esp402', 'esp305', 'edu', 'esp423'], completa: 'completa423', completas: ['completa423', 'completa402', 'completa305'], datas: [PROFESSOR, TAE] },
   };
   const perfil = () => PROVAS[progresso.prova] || PROVAS.ambas;
-  const modalidadesPerfil = () => Object.keys(NOMES).filter((m) => perfil().temas.includes(m) || (m.startsWith('completa') && (progresso.prova !== '402' || m === 'completa402') && (progresso.prova !== '305' || m === 'completa305')));
-  // Bíblia só com as leituras da prova escolhida.
-  const BIBP = () => Object.fromEntries(Object.entries(BIB()).filter(([, b]) => !PROVAS[progresso.prova] || progresso.prova === 'ambas' || b.cargos.includes(progresso.prova)));
+  const modalidadesPerfil = () => Object.keys(NOMES).filter((m) => perfil().temas.includes(m) || perfil().completas.includes(m));
+  // A próxima prova do perfil (a de professor vem antes).
+  const proximaProva = () => perfil().datas.find((d) => d >= new Date(new Date().toDateString())) || perfil().datas.at(-1);
+  const dataCurta = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  // Bíblia só com as leituras da prova escolhida: alguma ficha da leitura cai num tema do perfil.
+  const BIBP = () => Object.fromEntries(Object.entries(BIB()).filter(([, b]) => b.fichas.some((id) => fichas.some((f) => f.id === id && perfil().temas.includes(f.tema)))));
 
   function inicio() {
     if (!progresso.boneco) return personalizar(true);
@@ -104,7 +109,7 @@
     const lugar = `Você subiu ${Math.round(altura * 100)}% da torre. ` + (k < andares.length ? `Andar a dominar agora: ${andares[k].nome}.` : 'Chegou à sala da prova: hora do simulado completo.');
     const pontos = progresso.pontos || 0;
     const titulo = Pontos.titulo(pontos);
-    const faltam = Math.max(0, Math.ceil((PROVA - new Date()) / 864e5));
+    const faltam = Math.max(0, Math.ceil((proximaProva() - new Date()) / 864e5));
     const vencidas = Leitura.hoje(BIBP(), progresso, hoje()).revisar.length;
     const fraco0 = Pontos.pontoFraco(fichas, progresso);
     const fraco = fraco0 && perfil().temas.includes(fraco0.tema) ? fraco0 : null;
@@ -185,7 +190,7 @@
       p = Torre.desenhar(cv, andares, W, { boneco: progresso.boneco, altura: a, extra });
       if (soCena) return;
       ceu.querySelectorAll('.rotulo').forEach((x) => x.remove());
-      const rotulos = [...p.pisos.map((q, i) => [q.y + q.h / 2, andares[i].nome, i === k]), [p.topo.y + p.topo.h / 2, 'Prova 04/04', k === andares.length]];
+      const rotulos = [...p.pisos.map((q, i) => [q.y + q.h / 2, andares[i].nome, i === k]), [p.topo.y + p.topo.h / 2, `Prova ${dataCurta(proximaProva())}`, k === andares.length]];
       for (const [y, nome, aqui] of rotulos) ceu.append(el('span', { className: aqui ? 'rotulo aqui' : 'rotulo', textContent: nome,
         style: `right:${(100 - (p.tx - 4) / W * 100).toFixed(2)}%;top:${(y / p.H * 100).toFixed(2)}%` }));
     };
@@ -380,7 +385,7 @@
   }
 
   const hoje = () => new Date().toLocaleDateString('sv-SE');
-  const TEMAS = { portugues: ['Português'], legislacao: ['Legislação'], esp402: ['Gestão (402)'], esp305: ['Técnico (305)'] };
+  const TEMAS = { portugues: ['Português'], legislacao: ['Legislação'], esp402: ['Gestão (402)'], esp305: ['Técnico (305)'], edu: ['Educacionais (423)'], esp423: ['Eng. de Produção (423)'] };
   const barra = (fracao) => el('div', { className: 'barra' }, el('div', { style: `width:${Math.round(fracao * 100)}%` }));
 
   function responder(escolha) {
@@ -593,7 +598,9 @@
       el('h1', { textContent: 'Bíblia' }),
       el('p', { className: 'fraco', textContent: `${escritas.length} assunto(s) escrito(s). Cada leitura termina numa checagem: o assunto só conta como lido se você acertar 4 de 5.` }),
       ...Object.entries(TEMAS).filter(([tema]) => perfil().temas.includes(tema)).map(([tema, [nomeTema]]) => {
-        const lista = escritas.filter((id) => fichaPorId(BIB()[id].fichas[0])?.tema === tema);
+        // Leitura de ficha reaproveitada (dados/reuso-423.js) entra no primeiro tema dela que está na prova escolhida.
+        const temaNaProva = (id) => fichas.filter((f) => BIB()[id].fichas.includes(f.id)).map((f) => f.tema).find((t) => perfil().temas.includes(t));
+        const lista = escritas.filter((id) => temaNaProva(id) === tema);
         return lista.length && el('section', { className: 'caixa' }, el('h2', { textContent: nomeTema }),
           ...lista.map((id) => {
             const b = BIB()[id], e = Leitura.estado(b, id, progresso);

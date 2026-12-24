@@ -21,6 +21,16 @@
       return novas.length || daProva.length ? { ...f, versoes: f.versoes.concat(novas, daProva) } : f;
     });
   }
-  if (typeof module !== 'undefined') module.exports = { juntar };
-  else raiz.FICHAS = juntar(raiz.FICHAS, raiz.MAIS || {}, raiz.REAIS || []);
+  // Ficha que serve a outra prova (dados/reuso-423.js): { tema: { item: [ids] } }. A cópia tem o mesmo id,
+  // então o domínio conta nas duas provas.
+  function reusar(fichas, mapa) {
+    const copias = Object.entries(mapa).flatMap(([tema, itens]) => Object.entries(itens).flatMap(([item, ids]) => ids.map((id) => {
+      const f = fichas.find((x) => x.id === id);
+      if (!f) throw new Error(`reaproveitamento de ficha inexistente: ${id}`);
+      return { ...f, tema, item: Number(item) };
+    })));
+    return fichas.concat(copias);
+  }
+  if (typeof module !== 'undefined') module.exports = { juntar, reusar };
+  else raiz.FICHAS = reusar(juntar(raiz.FICHAS, raiz.MAIS || {}, raiz.REAIS || []), raiz.REUSO || {});
 })(this);
