@@ -1,14 +1,107 @@
 // Questões reais: Instituto AOCP 2026, IF-CE, Professor EBTT (Edital 01/2026; gabarito definitivo).
-// As questões 1 a 30 (Português, Legislação e Área de Docência) são iguais em todas as subáreas; das específicas entraram
-// Gerência de Produção e Administração de Empresas. Ficaram de fora: anuladas (22, 27; GP 46, 50, 54), a 11 (gabarito
+// As questões 1 a 30 (Português, com o texto-base T1, Legislação e Área de Docência) são iguais em todas as subáreas; das específicas entraram
+// Gerência de Produção e Administração de Empresas. Os destaques do texto (sublinhados) aparecem entre aspas simples. Ficaram de fora: anuladas (22, 27; GP 46, 50, 54), a 11 (gabarito
 // contraria o art. 37, XVI, da CF), a 14 (Lei 12.772, fora do edital), a 23 (gabarito discutível), GP 58 (QFD em "cinco
 // etapas", contra a própria AOCP na prova de Administração), finanças, marketing e Scrum (fora do edital).
 // Formato em js/juntar.js. A primeira alternativa é a certa.
 (function (raiz) {
-  const O = (n) => `AOCP 2026 · IF-CE · Professor EBTT · questão ${n}`;
+  const O = (n, extra = '') => `AOCP 2026 · IF-CE · Professor EBTT · questão ${n}${extra}`;
   const GP = (n) => `AOCP 2026 · IF-CE · Professor EBTT, Gerência de Produção · questão ${n}`;
   const AD = (n) => `AOCP 2026 · IF-CE · Professor EBTT, Administração de Empresas · questão ${n}`;
+  const T1 = {"titulo": "Entre o sofá e a maratona", "corpo": "Há cada vez mais indícios de que pequenas mudanças no estilo de vida fazem diferença. A evidência mais recente vem de uma ampla revisão sistemática que estimou a proporção de mortes potencialmente evitáveis caso fossem implementadas alterações pequenas e realistas na atividade física e no comportamento sedentário em nível populacional.\n\nEspecificamente, os pesquisadores avaliaram o impacto de um acréscimo de meros cinco minutos por dia de atividade física de intensidade moderada a vigorosa – aquela que acelera os batimentos cardíacos e a respiração – e da redução de 30 minutos no tempo diário sentado.\n\nA meta-análise reuniu dados individuais de sete coortes da Noruega, Suécia e Estados Unidos, totalizando 40.327 participantes, além de uma análise separada com 94.719 participantes do UK Biobank.\n\nAs estimativas consideraram dois cenários hipotéticos: no menos otimista, apenas os 20% menos ativos adotariam as mudanças; no mais animador, todos cumpririam as metas, exceto os 20% mais ativos.\n\nNo primeiro cenário, um aumento de apenas cinco minutos diários de atividade moderada a vigorosa poderia prevenir 6% das mortes entre os menos ativos. No segundo, a prevenção chegaria a 10%.\n\nCom a redução de 30 minutos no tempo sentado, estimou-se uma prevenção de 3% das mortes no cenário menos otimista; no mais favorável, essa proporção mais do que dobraria.\n\nCuriosamente, as simulações indicam maiores benefícios justamente entre os menos ativos. Aumentar a atividade física de 1 para 11 minutos por dia associou-se a uma redução de 42% no risco de mortalidade, enquanto incrementos em níveis já elevados de atividade renderam ganhos menores. Para acréscimos superiores a 24 minutos por dia, por exemplo, não se observou redução adicional evidente no risco.\n\nEm análise complementar, até mesmo o aumento de 30 minutos de atividade física leve – como tarefas domésticas ou caminhada lenta – associou-se à prevenção de cerca de 9% das mortes entre os mais inativos. À primeira vista pode parecer pouco, mas vale lembrar que uma redução de 5 mmHg na pressão arterial por meio de medicamentos reduz o risco de eventos cardiovasculares em magnitude semelhante.\n\nComo destacam os autores, é improvável que toda a população alcance as diretrizes da OMS (150 minutos de atividade física por semana). Ainda assim, metas factíveis – ainda que modestas e abaixo do ideal – podem gerar impacto relevante em saúde pública, sem impor frustração a quem, por um motivo ou outro, não consegue cumprir as recomendações.\n\nOs novos achados reforçam a ideia de que, quando o assunto é movimento, cada minuto conta. Subir escadas, interromper longos períodos diante da tela com breves caminhadas em ritmo moderado (4-5 km/h), passear com o cachorro na praça, praticar o esporte preferido (ainda que apenas nos fins de semana) e até cair na folia do Carnaval são formas acessíveis de se manter ativo, com potencial real de melhorar a saúde e a qualidade de vida.\n\nÀ medida que as evidências se acumulam, torna-se cada vez mais claro que os benefícios da atividade física não exigem esforços extraordinários. Mudanças sutis já produzem ganhos mensuráveis e podem abrir caminho para transformações mais profundas.\n\nNo mundo fitness, entretanto, a mensagem que vigora é “no pain, no gain” – a noção de que só há resultados quando o corpo é levado ao limite. Prefira a versão da ciência: entre o sofá e a maratona, há um meio do caminho possível que também conduz à longevidade.", "fonte": "Bruno Gualano, Folha de S.Paulo, fev. 2026 (www1.folha.uol.com.br/colunas/brunogualano/2026/02/entre-o-sofa-e-a-maratona.shtml). Acesso em: 3 mar. 2026."};
   const REAIS = [
+    // ---------- Língua Portuguesa (comum; texto-base T1) ----------
+    { ficha: 'por-sinonimos', origem: O(1, ' (destaques indicados entre aspas)'), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa em que a palavra destacada pode ser substituída pela que está entre parênteses, mantendo-se o sentido original do excerto.',
+      alts: [
+        ['"Ainda assim, metas \'factíveis\' – ainda que modestas e abaixo do ideal – podem gerar impacto relevante em saúde pública [...]" (exequíveis).', 'Factível e exequível: que se pode fazer.'],
+        ['"[...] uma redução de 5 mmHg na pressão arterial [...] reduz o risco de eventos cardiovasculares em \'magnitude\' semelhante." (magnanimidade).', 'Magnitude é grandeza; magnanimidade é generosidade (paronímia).'],
+        ['"[...] alterações pequenas e realistas na atividade física e no comportamento \'sedentário\' em nível populacional [...]" (preguiçoso).', 'Sedentário é quem se movimenta pouco, não juízo moral de preguiça.'],
+        ['"[...] há um meio do caminho possível que também conduz à \'longevidade\'." (felicidade).', 'Longevidade é vida longa.'],
+        ['"Mudanças sutis já produzem ganhos \'mensuráveis\' [...]" (imensos).', 'Mensurável é o que se pode medir, não o enorme.'],
+      ], fonte: 'Sinonímia em contexto' },
+    { ficha: 'por-sintaxe', origem: O(2), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa que analisa corretamente o excerto "Como destacam os autores, é improvável que toda a população alcance as diretrizes da OMS (150 minutos de atividade física por semana)."',
+      alts: [
+        ['O artigo "a", que precede "população", pode ser omitido sem prejuízo à estrutura sintática do período.', '"Toda população" e "toda a população" são ambos gramaticais.'],
+        ['O termo "como" tem o mesmo papel sintático que em "[...] como tarefas domésticas ou caminhada lenta [...]".', 'Aqui é conjunção conformativa; lá introduz exemplificação.'],
+        ['"É improvável que" modaliza afetivamente o conteúdo, com avaliação negativa de Bruno Gualano.', 'É modalização epistêmica (probabilidade), atribuída aos autores do estudo.'],
+        ['A informação entre parênteses é indispensável à estrutura sintática do período.', 'É aposto explicativo: pode sair sem quebrar a frase.'],
+        ['A vírgula separa duas orações coordenadas, sintaticamente independentes.', '"Como destacam os autores" é subordinada adverbial conformativa.'],
+      ], fonte: 'Análise sintática do período' },
+    { ficha: 'por-concordancia', origem: O(3), tipo: 'texto', texto: T1,
+      enunciado: 'Tendo em vista as regras de concordância verbal, assinale a alternativa em que a reescrita se mantém condizente com a norma-padrão.',
+      alts: [
+        ['"[...] metas factíveis [...] podem gerar impacto relevante em saúde pública, sem impor frustração [...]". Reescrita: Metas factíveis podem gerar impacto em saúde pública, sem imporem frustração [...].', 'O infinitivo pode flexionar-se para concordar com "metas".'],
+        ['Reescrita: Existe cada vez mais indícios de que pequenas mudanças no estilo de vida fazem diferença.', '"Existir" é pessoal: existem indícios.'],
+        ['Reescrita: As evidências mais recentes vem de uma ampla revisão sistemática [...].', 'Plural de "vir" leva acento: vêm.'],
+        ['Reescrita: Um aumento de apenas cinco minutos diários de atividades moderadas a vigorosas poderiam prevenir 6% das mortes.', 'O núcleo do sujeito é "aumento": poderia.'],
+        ['Reescrita: À medida que se acumula as evidências, torna-se cada vez mais claro [...].', 'O sujeito é "as evidências": acumulam-se.'],
+      ], fonte: 'Concordância verbal' },
+    { ficha: 'por-coesao', origem: O(4, ' (destaques indicados entre aspas)'), tipo: 'texto', texto: T1,
+      enunciado: 'Sobre os mecanismos de coesão empregados no texto, assinale a alternativa correta.',
+      alts: [
+        ['Em "[...] no mais favorável, \'essa proporção\' mais do que dobraria." (sexto parágrafo), a expressão destacada refere-se ao dado de 3%, mencionado no mesmo parágrafo.', 'Retomada anafórica dos 3% de mortes evitadas.'],
+        ['Em "[...] \'aquela\' que acelera os batimentos cardíacos [...]" (segundo parágrafo), o termo tem como referente o elemento mais distante, "atividade física de intensidade moderada".', 'Retoma "atividade física de intensidade moderada a vigorosa", o elemento logo antes.'],
+        ['"No primeiro cenário" e "No segundo" (quinto parágrafo) referem-se ao cenário mais animador e ao menos otimista, respectivamente.', 'O primeiro citado foi o menos otimista; inverte a ordem.'],
+        ['"Ainda assim" (nono parágrafo) sinaliza o acréscimo de uma conclusão decorrente do período anterior.', '"Ainda assim" é concessivo: introduz algo apesar do que se disse.'],
+        ['No último parágrafo, "entretanto" sinaliza a conclusão e pode ser trocado por "contudo" ou "portanto".', '"Entretanto" é adversativo; "portanto" mudaria o sentido para conclusão.'],
+      ], fonte: 'Coesão referencial e sequencial' },
+    { ficha: 'por-colocacao', origem: O(5), tipo: 'texto', texto: T1,
+      enunciado: 'Tendo em vista as regras de colocação pronominal, considerando o "se", assinale a alternativa em que a reescrita se mantém condizente com a norma-padrão.',
+      alts: [
+        ['"[...] são formas acessíveis de se manter ativo [...]". Reescrita: [...] são formas acessíveis de manter-se ativo.', 'Com infinitivo precedido de preposição, próclise e ênclise são aceitas.'],
+        ['Reescrita: Com a redução de 30 minutos no tempo sentado, se estimou uma prevenção de 3% das mortes.', 'Não se inicia oração com pronome oblíquo depois de pausa.'],
+        ['Reescrita: Para acréscimos superiores a 24 minutos por dia, não observou-se redução adicional.', 'A negação "não" atrai o pronome: não se observou.'],
+        ['Reescrita: À medida que as evidências acumulam-se, torna-se cada vez mais claro [...].', 'A conjunção subordinativa atrai o pronome: que se acumulam.'],
+        ['Reescrita: À medida que as evidências se acumulam, se torna cada vez mais claro [...].', 'Oração começando por pronome após a vírgula: torna-se.'],
+      ], fonte: 'Colocação pronominal' },
+    { ficha: 'por-interpretacao', origem: O(6), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa que apresenta o pressuposto correto em relação ao excerto.',
+      alts: [
+        ['"Há cada vez mais indícios de que pequenas mudanças no estilo de vida fazem diferença." Pressuposto: há indícios prévios aos citados no texto de que pequenas mudanças fazem diferença.', '"Cada vez mais" pressupõe que já havia indícios antes.'],
+        ['"Os novos achados reforçam a ideia de que [...] cada minuto conta." Pressuposto: a ideia de que cada minuto conta é nova.', '"Reforçam" pressupõe que a ideia já existia.'],
+        ['"[...] as simulações indicam maiores benefícios justamente entre os menos ativos." Pressuposto: não há benefícios entre os mais ativos.', '"Maiores" pressupõe benefícios menores, não ausência.'],
+        ['"[...] é improvável que toda a população alcance as diretrizes da OMS." Pressuposto: é impossível que alguém as alcance.', 'Improvável para todos não é impossível para alguém.'],
+        ['"A evidência mais recente vem de uma ampla revisão sistemática [...]". Pressuposto: a evidência é mais confiável por vir de revisão sistemática.', '"Mais recente" pressupõe evidências anteriores, não maior confiabilidade.'],
+      ], fonte: 'Pressupostos' },
+    { ficha: 'por-crase', origem: O(7), tipo: 'texto', texto: T1,
+      enunciado: 'Tendo em vista as regras de emprego do sinal indicativo de crase, assinale a alternativa em que a reescrita se mantém condizente com a norma-padrão.',
+      alts: [
+        ['"[...] quando o corpo é levado ao limite." Reescrita: [...] quando o corpo é levado a sua exaustão.', 'Antes de possessivo feminino singular a crase é facultativa.'],
+        ['Reescrita: Há um meio do caminho possível que também conduz à maiores longevidades.', 'Artigo singular "a" diante de plural: "a maiores" sem crase, ou "às maiores".'],
+        ['Reescrita: O aumento de 30 minutos de atividade física leve associou-se à evitamento de cerca de 9% das mortes.', '"Evitamento" é masculino: ao evitamento.'],
+        ['Reescrita: À princípio pode parecer pouco [...].', '"Princípio" é masculino: a princípio.'],
+        ['Reescrita: A medida que as evidências se acumulam [...].', 'A locução "à medida que" leva crase.'],
+      ], fonte: 'Crase' },
+    { ficha: 'por-funcao', origem: O(8, ' (destaques indicados entre aspas)'), tipo: 'texto', texto: T1,
+      enunciado: 'Assinale a alternativa que apresenta adequadamente, entre parênteses, a relação de sentido expressa pelo conector destacado.',
+      alts: [
+        ['"[...] estimou a proporção de mortes potencialmente evitáveis \'caso\' fossem implementadas alterações pequenas e realistas [...]" (Condição).', '"Caso" introduz hipótese: condição.'],
+        ['"Os novos achados reforçam a ideia de que, \'quando\' o assunto é movimento, cada minuto conta." (Consequência).', '"Quando" indica tempo/circunstância.'],
+        ['"[...] redução de 42% no risco de mortalidade, \'enquanto\' incrementos em níveis já elevados renderam ganhos menores." (Adição).', 'Aqui "enquanto" contrasta dois dados.'],
+        ['"À primeira vista pode parecer pouco, \'mas\' vale lembrar que [...]" (Concessão).', '"Mas" é adversativo; concessão seria "embora".'],
+        ['"\'À medida que\' as evidências se acumulam, torna-se cada vez mais claro [...]" (Causa).', '"À medida que" exprime proporção.'],
+      ], fonte: 'Conectores e relações de sentido' },
+    { ficha: 'por-interpretacao', origem: O(9), tipo: 'texto', texto: T1,
+      enunciado: 'Julgue: ( ) O objetivo central é defender que o sedentarismo deve ser combatido com 30 minutos diários de atividades intensas. ( ) O autor usa exemplos concretos para sustentar que "os benefícios da atividade física não exigem esforços extraordinários". ( ) No último parágrafo, o autor contrapõe o discurso do "mundo fitness" ao da ciência, aconselhando o leitor a seguir este, não aquele. A sequência correta é',
+      alts: [
+        ['F – V – V.', 'O texto defende pequenas mudanças, não 30 minutos intensos; dá exemplos (escadas, cachorro, Carnaval) e recomenda a ciência.'],
+        ['F – V – F.', 'A 3ª é verdadeira: "Prefira a versão da ciência".'],
+        ['F – F – V.', 'A 2ª é verdadeira: há exemplos concretos de atividades leves.'],
+        ['V – V – V.', 'A 1ª é falsa: o texto relativiza a exigência de esforço intenso.'],
+        ['F – F – F.', 'A 2ª e a 3ª são verdadeiras.'],
+      ], fonte: 'Compreensão global do texto' },
+    { ficha: 'por-ortografia', origem: O(10), tipo: 'texto', texto: T1,
+      enunciado: 'Considere: I. "Subir escadas [...]". Reescrita: Subir degrais [...]. II. "[...] todos cumpririam as metas, exceto os 20% mais ativos." Reescrita: [...] com exceção dos 20% mais ativos. III. "[...] e até cair na folia do Carnaval [...]". Reescrita: E até ser folião/foliona no Carnaval [...]. A reescrita se mantém condizente com a ortografia oficial',
+      alts: [
+        ['apenas em II e III.', '"Exceção" com ç e "foliona", feminino aceito de folião; "degrais" não existe.'],
+        ['apenas em I e II.', 'O plural de "degrau" é "degraus".'],
+        ['apenas em I e III.', 'A I erra o plural de "degrau".'],
+        ['apenas em II.', 'A III também está correta: "foliona" é forma registrada.'],
+        ['em I, II e III.', 'A I tem erro ortográfico.'],
+      ], fonte: 'Ortografia oficial' },
+
     // ---------- Legislação (comum) ----------
     { ficha: 'leg-cf41', origem: O(12), tipo: 'caso',
       enunciado: 'Em 2023, Maria foi aprovada em concurso para o cargo efetivo de professora no IFCE, e lá permanece há exatos três anos, em efetivo exercício. Em razão de afastamento de membros da comissão de avaliação especial de desempenho desde 2022, Maria foi informada de que ainda não havia adquirido a estabilidade. É correto afirmar que',
